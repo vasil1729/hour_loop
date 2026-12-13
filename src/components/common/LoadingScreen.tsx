@@ -27,6 +27,11 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   message: {
+    width: '100%',
+    maxWidth: 520,
+    paddingHorizontal: spacing.lg,
     fontSize: 14,
+    lineHeight: 20,
+    textAlign: 'center',
   },
 });

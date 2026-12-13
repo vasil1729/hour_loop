@@ -52,6 +52,8 @@ This page follows the app from process start through database initialization, se
 - **Global target guard:** `useTargetGuard` schedules the exact target pause even when no timer screen is mounted.
 - **Platform services:** call `setupNotifications()` and register `subscribeToForeground(db)`; cleanup removes only the foreground subscription.
 
+It also owns the startup gate. Until settings hydration and loop recovery finish, it renders a single full-screen `LoadingScreen` and does not mount the navigator. The gate opens in a `finally` block even if recovery fails, so a storage or notification error cannot leave the app permanently stuck. This prevents the Today screen from briefly mounting its own recovery loader on top of the startup loader.
+
 Settings must load before recovery because recovery may schedule a notification and the notification service reads `notifications_enabled` and the loop data. `I18nProvider` resolves language before the database opens so loading and error screens are localized too.
 
 ## Settings hydration

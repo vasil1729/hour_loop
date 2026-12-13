@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { Stack, useRouter } from 'expo-router';
 import * as Notifications from 'expo-notifications';
@@ -23,15 +23,23 @@ import { ThemeProvider, useTheme } from '../src/theme/ThemeContext';
 
 function AppBootstrap({ children }: { children: React.ReactNode }) {
   const db = useSQLiteContext();
+  const { t } = useTranslation();
   useTargetGuard(db);
   const loadSettings = useSettingsStore((state) => state.load);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      await loadSettings(db);
-      if (!cancelled) {
-        await recoverAppState(db);
+      try {
+        await loadSettings(db);
+        if (!cancelled) {
+          await recoverAppState(db);
+        }
+      } catch {
+        // Keep the app usable even if recovery fails; screens will re-query.
+      } finally {
+        if (!cancelled) setReady(true);
       }
     })();
     return () => {
@@ -44,6 +52,10 @@ function AppBootstrap({ children }: { children: React.ReactNode }) {
     const subscription = subscribeToForeground(db);
     return () => subscription.remove();
   }, [db]);
+
+  if (!ready) {
+    return <LoadingScreen message={t('loopActive.recovering')} />;
+  }
 
   return <>{children}</>;
 }

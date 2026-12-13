@@ -37,7 +37,7 @@ Hour Loop is an offline-first Expo SDK 53 application. It has no account system,
 5. `DatabaseErrorBoundary` catches database-open failures and renders a localized busy/error screen instead of an uncaught render error.
 6. `Suspense` shows a localized loading screen while the database opens.
 7. `SQLiteProvider` opens `hour-loop.db`, runs `migrateDbIfNeeded` through `onInit`, and suspends until initialization completes.
-8. `AppBootstrap` loads settings, recovers any active loop, starts the global target guard, and starts platform subscriptions.
+8. `AppBootstrap` loads settings, recovers any active loop, starts the global target guard, and gates the navigator behind one full-screen loading state until startup recovery completes.
 9. `RootNavigator` renders the route tree.
 
 The bootstrap deliberately loads settings before `recoverAppState`. Recovery refreshes the loop store and may reschedule a target notification, so it needs the persisted notification preference and theme state to be available. A second effect calls `setupNotifications()` and registers the `AppState` foreground listener. Cleanup removes only the foreground subscription; notification setup is process-wide.

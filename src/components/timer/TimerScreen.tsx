@@ -14,7 +14,6 @@ import { useSQLiteContext } from 'expo-sqlite';
 
 import { Button } from '../common/Button';
 import { ConfirmDialog } from '../common/ConfirmDialog';
-import { LoadingScreen } from '../common/LoadingScreen';
 import { Screen } from '../common/Screen';
 import { DaySummary } from '../history/DaySummary';
 import { LoopItemCapsule } from '../loops/LoopItemCapsule';
@@ -315,10 +314,6 @@ export function TimerScreen() {
       setAddingCapsule(false);
     }
   };
-
-  if (loading) {
-    return <LoadingScreen message={t('loopActive.recovering')} />;
-  }
 
   return (
     <Screen contentContainerStyle={styles.content}>
