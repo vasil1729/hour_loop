@@ -204,10 +204,10 @@ export const fa: Record<TranslationKey, TranslationEntry> = {
   'taskForm.under': 'زیر {parent}',
   'taskForm.titlePlaceholder': 'عنوان کار',
   'taskForm.descriptionPlaceholder': 'توضیحات (اختیاری)',
-  'taskPicker.title': 'این حلقه را به یک کار پیوند دهید',
-  'taskPicker.none': 'این حلقه را به کاری پیوند ندهید',
+  'taskPicker.title': 'یک کپسول کار انتخاب کنید',
+  'taskPicker.none': 'بدون کپسول کار (کپسول‌های حلقه آزاد می‌مانند)',
   'taskPicker.closeA11y': 'بستن انتخاب‌گر کار',
-  'taskPicker.empty': 'هنوز کاری با کپسول وجود ندارد. ابتدا در تب کارها یک کپسول زیر یک کار اضافه کنید.',
+  'taskPicker.empty': 'هنوز کپسولی نیست. ابتدا یک کپسول به یک کار اضافه کنید.',
 
   'loopItem.currentFocusA11y': '{text}، تمرکز فعلی',
   'loopItem.focusA11y': 'تمرکز روی {text}',
@@ -231,13 +231,13 @@ export const fa: Record<TranslationKey, TranslationEntry> = {
   'loopStart.carryAllDone': 'همه موارد حلقه قبلی انجام شده‌اند.',
   'loopStart.carryHint':
     'برای آوردن یک مورد ناتمام به این حلقه، روی آن ضربه بزنید.',
-  'loopStart.taskCapsule': 'پیوند به یک کار (اختیاری)',
-  'loopStart.chooseTaskA11y': 'این حلقه را به یک کار پیوند دهید',
-  'loopStart.noTaskCapsule': 'هیچ کاری پیوند نشده است',
+  'loopStart.taskCapsule': 'کپسول کار (اختیاری)',
+  'loopStart.chooseTaskA11y': 'انتخاب کپسول کار برای این حلقه',
+  'loopStart.noTaskCapsule': 'بدون کپسول کار (کپسول‌های حلقه آزاد)',
   'loopStart.taskCapsuleHint':
-    'این حلقه به این کار پیوند داده می‌شود.',
+    'کپسول‌های حلقه زیر این کپسول کار گروه‌بندی می‌شوند.',
   'loopStart.noTaskCapsuleHint':
-    'پیوند نشده — کپسول‌های حلقه آزاد می‌مانند و در کارها ظاهر می‌شوند.',
+    'بدون کپسول کار — کپسول‌های جدید حلقه آزاد می‌مانند و در کارها نمایش داده می‌شوند.',
   'loopStart.addSuggested': 'افزودن ادامه پیشنهادی',
   'loopStart.previousRollForward': 'افزودن ادامه قبلی: {text}',
   'loopStart.looseCapsules': 'کپسول‌های آزاد',

@@ -205,10 +205,10 @@ export const it: Record<TranslationKey, TranslationEntry> = {
   'taskForm.under': 'Sotto {parent}',
   'taskForm.titlePlaceholder': 'Titolo attività',
   'taskForm.descriptionPlaceholder': 'Descrizione (facoltativa)',
-  'taskPicker.title': 'Collega questo ciclo a un\'attività',
-  'taskPicker.none': 'Non collegare questo ciclo a un\'attività',
+  'taskPicker.title': 'Scegli una capsula attività',
+  'taskPicker.none': 'Nessuna capsula attività (le capsule del ciclo restano libere)',
   'taskPicker.closeA11y': 'Chiudi selettore attività',
-  'taskPicker.empty': 'Nessuna attività con capsule. Aggiungi prima una capsula sotto un\'attività nella scheda Attività.',
+  'taskPicker.empty': "Nessuna capsula. Aggiungi prima una capsula a un'attività.",
 
   'loopItem.currentFocusA11y': '{text}, focus attuale',
   'loopItem.focusA11y': 'Metti a fuoco {text}',
@@ -232,13 +232,13 @@ export const it: Record<TranslationKey, TranslationEntry> = {
   'loopStart.carryAllDone': 'Tutto dal ciclo precedente è completato.',
   'loopStart.carryHint':
     'Tocca un elemento non completato per portarlo in questo ciclo.',
-  'loopStart.taskCapsule': 'COLLEGA A UN\'ATTIVITÀ (FACOLTATIVO)',
-  'loopStart.chooseTaskA11y': 'Collega questo ciclo a un\'attività',
-  'loopStart.noTaskCapsule': 'Nessuna attività collegata',
+  'loopStart.taskCapsule': 'CAPSULA ATTIVITÀ (FACOLTATIVA)',
+  'loopStart.chooseTaskA11y': 'Scegli una capsula attività per questo ciclo',
+  'loopStart.noTaskCapsule': 'Nessuna capsula attività (capsule del ciclo libere)',
   'loopStart.taskCapsuleHint':
-    'Questo ciclo sarà collegato a questa attività.',
+    'Le capsule del ciclo sono raggruppate sotto questa capsula attività.',
   'loopStart.noTaskCapsuleHint':
-    'Non collegato — le capsule del ciclo restano libere e compaiono in Attività.',
+    'Nessuna capsula attività: le nuove capsule del ciclo restano libere e compaiono in Attività.',
   'loopStart.addSuggested': 'Aggiungi il riporto suggerito',
   'loopStart.previousRollForward': 'Aggiungi il riporto precedente: {text}',
   'loopStart.looseCapsules': 'CAPSULE LIBERE',

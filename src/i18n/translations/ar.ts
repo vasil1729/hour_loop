@@ -212,11 +212,11 @@ export const ar: Record<TranslationKey, TranslationEntry> = {
   'taskForm.under': 'ضمن {parent}',
   'taskForm.titlePlaceholder': 'عنوان المهمة',
   'taskForm.descriptionPlaceholder': 'الوصف (اختياري)',
-  'taskPicker.title': 'ربط هذه الحلقة بمهمة',
+  'taskPicker.title': 'اختر كبسولة مهمة',
   'taskPicker.none':
-    'عدم ربط هذه الحلقة بمهمة',
+    'بلا كبسولة مهمة (تبقى كبسولات الحلقة حرة)',
   'taskPicker.closeA11y': 'إغلاق منتقي المهام',
-  'taskPicker.empty': 'لا توجد مهام بها كبسولات بعد. أضف كبسولة داخل مهمة في تبويب المهام.',
+  'taskPicker.empty': 'لا كبسولات بعد. أضف كبسولة إلى مهمة أولًا.',
 
   'loopItem.currentFocusA11y': '{text}، التركيز الحالي',
   'loopItem.focusA11y': 'التركيز على {text}',
@@ -240,13 +240,13 @@ export const ar: Record<TranslationKey, TranslationEntry> = {
   'loopStart.carryAllDone': 'كل ما في الحلقة السابقة مكتمل.',
   'loopStart.carryHint':
     'انقر على عنصر غير مكتمل لترحيله إلى هذه الحلقة.',
-  'loopStart.taskCapsule': 'ربط بمهمة (اختياري)',
-  'loopStart.chooseTaskA11y': 'ربط هذه الحلقة بمهمة',
-  'loopStart.noTaskCapsule': 'لا توجد مهمة مرتبطة',
+  'loopStart.taskCapsule': 'كبسولة المهمة (اختياري)',
+  'loopStart.chooseTaskA11y': 'اختر كبسولة مهمة لهذه الحلقة',
+  'loopStart.noTaskCapsule': 'بلا كبسولة مهمة (كبسولات حلقة حرة)',
   'loopStart.taskCapsuleHint':
-    'ستُربط هذه الحلقة بهذه المهمة.',
+    'تُجمّع كبسولات الحلقة تحت كبسولة المهمة هذه.',
   'loopStart.noTaskCapsuleHint':
-    'غير مرتبط — ستبقى كبسولات الحلقة حرة وتظهر في المهام.',
+    'بلا كبسولة مهمة — تبقى كبسولات الحلقة الجديدة حرة وتظهر في المهام.',
   'loopStart.addSuggested': 'إضافة الترحيل المقترح',
   'loopStart.previousRollForward': 'إضافة الترحيل السابق: {text}',
   'loopStart.looseCapsules': 'كبسولات حرة',

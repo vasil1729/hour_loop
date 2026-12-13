@@ -209,11 +209,11 @@ export const ru: Record<TranslationKey, TranslationEntry> = {
   'taskForm.under': 'В задаче {parent}',
   'taskForm.titlePlaceholder': 'Название задачи',
   'taskForm.descriptionPlaceholder': 'Описание (необязательно)',
-  'taskPicker.title': 'Привязать цикл к задаче',
+  'taskPicker.title': 'Выберите капсулу задачи',
   'taskPicker.none':
-    'Не привязывать цикл к задаче',
+    'Без капсулы задачи (капсулы цикла останутся свободными)',
   'taskPicker.closeA11y': 'Закрыть выбор задачи',
-  'taskPicker.empty': 'Пока нет задач с капсулами. Добавьте капсулу внутри задачи во вкладке «Задачи».',
+  'taskPicker.empty': 'Капсул пока нет. Сначала добавьте капсулу к задаче.',
 
   'loopItem.currentFocusA11y': '{text}, текущий фокус',
   'loopItem.focusA11y': 'Сфокусироваться на «{text}»',
@@ -237,14 +237,14 @@ export const ru: Record<TranslationKey, TranslationEntry> = {
   'loopStart.carryAllDone': 'Всё из предыдущего цикла выполнено.',
   'loopStart.carryHint':
     'Нажмите на незавершённый пункт, чтобы перенести его в этот цикл.',
-  'loopStart.taskCapsule': 'ПРИВЯЗКА К ЗАДАЧЕ (НЕОБЯЗАТЕЛЬНО)',
-  'loopStart.chooseTaskA11y': 'Привязать этот цикл к задаче',
+  'loopStart.taskCapsule': 'КАПСУЛА ЗАДАЧИ (НЕОБЯЗАТЕЛЬНО)',
+  'loopStart.chooseTaskA11y': 'Выбрать капсулу задачи для этого цикла',
   'loopStart.noTaskCapsule':
-    'Задача не привязана',
+    'Без капсулы задачи (свободные капсулы цикла)',
   'loopStart.taskCapsuleHint':
-    'Этот цикл будет привязан к этой задаче.',
+    'Капсулы цикла группируются под этой капсулой задачи.',
   'loopStart.noTaskCapsuleHint':
-    'Без привязки — капсулы цикла останутся свободными и появятся в «Задачах».',
+    'Без капсулы задачи — новые капсулы цикла останутся свободными и появятся в «Задачах».',
   'loopStart.addSuggested': 'Добавить предложенный перенос',
   'loopStart.previousRollForward': 'Добавить прошлый перенос: {text}',
   'loopStart.looseCapsules': 'СВОБОДНЫЕ КАПСУЛЫ',

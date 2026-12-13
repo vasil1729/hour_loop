@@ -205,12 +205,12 @@ export const pt: Record<TranslationKey, TranslationEntry> = {
   'taskForm.under': 'Dentro de {parent}',
   'taskForm.titlePlaceholder': 'Título da tarefa',
   'taskForm.descriptionPlaceholder': 'Descrição (opcional)',
-  'taskPicker.title': 'Vincular este ciclo a uma tarefa',
+  'taskPicker.title': 'Escolha uma cápsula de tarefa',
   'taskPicker.none':
-    'Não vincular este ciclo a uma tarefa',
+    'Nenhuma cápsula de tarefa (as cápsulas do loop ficam soltas)',
   'taskPicker.closeA11y': 'Fechar seletor de tarefas',
   'taskPicker.empty':
-    'Ainda não há tarefas com cápsulas. Adicione uma cápsula dentro de uma tarefa na aba Tarefas.',
+    'Nenhuma cápsula ainda. Adicione uma cápsula a uma tarefa primeiro.',
 
   'loopItem.currentFocusA11y': '{text}, foco atual',
   'loopItem.focusA11y': 'Focar em {text}',
@@ -234,14 +234,14 @@ export const pt: Record<TranslationKey, TranslationEntry> = {
   'loopStart.carryAllDone': 'Tudo do loop anterior está concluído.',
   'loopStart.carryHint':
     'Toque em um item não concluído para trazê-lo para este loop.',
-  'loopStart.taskCapsule': 'VINCULAR A UMA TAREFA (OPCIONAL)',
-  'loopStart.chooseTaskA11y': 'Vincular este ciclo a uma tarefa',
+  'loopStart.taskCapsule': 'CÁPSULA DE TAREFA (OPCIONAL)',
+  'loopStart.chooseTaskA11y': 'Escolher uma cápsula de tarefa para este loop',
   'loopStart.noTaskCapsule':
-    'Nenhuma tarefa vinculada',
+    'Nenhuma cápsula de tarefa (cápsulas de loop soltas)',
   'loopStart.taskCapsuleHint':
-    'Este ciclo será vinculado a esta tarefa.',
+    'As cápsulas do loop são agrupadas sob esta cápsula de tarefa.',
   'loopStart.noTaskCapsuleHint':
-    'Não vinculado — as cápsulas do ciclo ficam soltas e aparecem em Tarefas.',
+    'Sem cápsula de tarefa — as novas cápsulas do loop ficam soltas e aparecem em Tarefas.',
   'loopStart.addSuggested': 'Adicionar sugestão de continuidade',
   'loopStart.previousRollForward':
     'Adicionar continuidade do loop anterior: {text}',
