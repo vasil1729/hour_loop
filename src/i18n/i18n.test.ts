@@ -92,27 +92,36 @@ describe('translate', () => {
     ].sort();
   }
 
+  const dictionaries = {
+    ar,
+    ml,
+    ru,
+    tr,
+    zh,
+    it: itTranslations,
+    fr,
+    es,
+    pt,
+    fa,
+    de,
+    si,
+    ta,
+    id: idTranslations,
+  };
+
+  it('defines every English key in every language', () => {
+    for (const [language, dictionary] of Object.entries(dictionaries)) {
+      const missing = (Object.keys(en) as TranslationKey[]).filter(
+        (key) => !dictionary[key]
+      );
+      expect({ language, missing }).toEqual({ language, missing: [] });
+    }
+  });
+
   it('keeps interpolation placeholders in every language', () => {
-    const dictionaries = {
-      ar,
-      ml,
-      ru,
-      tr,
-      zh,
-      it: itTranslations,
-      fr,
-      es,
-      pt,
-      fa,
-      de,
-      si,
-      ta,
-      id: idTranslations,
-    };
     for (const [language, dictionary] of Object.entries(dictionaries)) {
       for (const key of Object.keys(en) as TranslationKey[]) {
         const translated = dictionary[key];
-        if (!translated) continue;
         const expected = placeholders(en[key]);
         const actual = placeholders(translated);
         if (actual.join(',') !== expected.join(',')) {

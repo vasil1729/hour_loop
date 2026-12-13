@@ -1,8 +1,6 @@
 import type { TranslationEntry, TranslationKey } from '../types';
-import { en } from './en';
 
-export const es: Partial<Record<TranslationKey, TranslationEntry>> = {
-  ...en,
+export const es: Record<TranslationKey, TranslationEntry> = {
   'common.cancel': 'Cancelar',
   'common.save': 'Guardar',
   'common.close': 'Cerrar',
@@ -208,10 +206,10 @@ export const es: Partial<Record<TranslationKey, TranslationEntry>> = {
   'taskForm.under': 'Bajo {parent}',
   'taskForm.titlePlaceholder': 'Título de la tarea',
   'taskForm.descriptionPlaceholder': 'Descripción (opcional)',
-  'taskPicker.title': 'Elige una cápsula de tarea',
-  'taskPicker.none': 'Sin cápsula de tarea (las cápsulas del ciclo quedan sueltas)',
+  'taskPicker.title': 'Vincular este ciclo a una tarea',
+  'taskPicker.none': 'No vincular este ciclo a una tarea',
   'taskPicker.closeA11y': 'Cerrar selector de tareas',
-  'taskPicker.empty': 'Aún no hay cápsulas. Añade una cápsula a una tarea primero.',
+  'taskPicker.empty': 'Aún no hay tareas con cápsulas. Añade una cápsula dentro de una tarea en la pestaña Tareas.',
 
   'loopItem.currentFocusA11y': '{text}, foco actual',
   'loopItem.focusA11y': 'Enfocar {text}',
@@ -235,13 +233,13 @@ export const es: Partial<Record<TranslationKey, TranslationEntry>> = {
   'loopStart.carryAllDone': 'Todo lo del ciclo anterior está completado.',
   'loopStart.carryHint':
     'Toca un elemento sin completar para traerlo a este ciclo.',
-  'loopStart.taskCapsule': 'CÁPSULA DE TAREA (OPCIONAL)',
-  'loopStart.chooseTaskA11y': 'Elegir una cápsula de tarea para este ciclo',
-  'loopStart.noTaskCapsule': 'Sin cápsula de tarea (cápsulas de ciclo sueltas)',
+  'loopStart.taskCapsule': 'VINCULAR A UNA TAREA (OPCIONAL)',
+  'loopStart.chooseTaskA11y': 'Vincular este ciclo a una tarea',
+  'loopStart.noTaskCapsule': 'Sin tarea vinculada',
   'loopStart.taskCapsuleHint':
-    'Las cápsulas del ciclo se agrupan bajo esta cápsula de tarea.',
+    'Este ciclo se vinculará a esta tarea.',
   'loopStart.noTaskCapsuleHint':
-    'Sin cápsula de tarea: las nuevas cápsulas del ciclo quedan sueltas y aparecen en Tareas.',
+    'Sin vincular: las cápsulas del ciclo quedan sueltas y aparecen en Tareas.',
   'loopStart.addSuggested': 'Añadir lo sugerido para el siguiente ciclo',
   'loopStart.previousRollForward': 'Añadir del ciclo anterior: {text}',
   'loopStart.looseCapsules': 'CÁPSULAS SUELTAS',
@@ -791,4 +789,81 @@ export const es: Partial<Record<TranslationKey, TranslationEntry>> = {
     'Este proveedor usa una capa de compatibilidad con OpenAI que puede estar en versión beta y admitir menos funciones. Si falla el uso de herramientas, prueba con otro proveedor o modelo.',
   'settings.assistantOpenCodeHint':
     'Los modelos de chat gratuitos de OpenCode solo funcionan dentro de OpenCode. Usa un modelo de pago o una suscripción Go para acceder a la API.',
+
+  'timer.taskOverview': 'RESUMEN DE TAREAS',
+  'loopStart.needCapsule': 'Añade al menos una cápsula para iniciar un ciclo.',
+  'loopStart.needCapsuleTitle': 'Añade una cápsula primero',
+  'loopStart.needCapsuleBody':
+    'Un ciclo necesita al menos una cápsula. Añade aquello en lo que vas a trabajar y luego inicia el ciclo.',
+  'loopActive.currentHint':
+    'Esta es tu cápsula actual. Toca otra cápsula para cambiar.',
+  'loopActive.allDoneTitle': 'Todas las cápsulas están terminadas',
+  'loopActive.allDoneBody':
+    'Añade una cápsula nueva abajo para seguir concentrado o cierra el ciclo.',
+  'loopActive.lastCapsuleTitle': 'Conserva al menos una cápsula',
+  'loopActive.lastCapsuleBody':
+    'Añade primero otra cápsula; después podrás eliminar esta.',
+  'settings.vibration': 'Vibración',
+  'settings.vibrationBody': 'Elige cómo vibra el teléfono cuando termina un ciclo.',
+  'settings.vibrationLong': 'Larga',
+  'settings.vibrationShort': 'Corta',
+  'settings.sound': 'Sonido de alerta',
+  'settings.soundBody':
+    'Elige el sonido de las alertas de ciclo. El botón de prueba te permite escucharlo ahora.',
+  'settings.soundDefault': 'Predeterminado',
+  'settings.soundChime': 'Campanilla',
+  'settings.testAlert': 'Probar alerta',
+  'notifications.testTitle': 'Alerta de prueba de Hour Loop',
+  'notifications.testBody': 'Si ves y oyes esto, las alertas de ciclo funcionan.',
+  'errors.loopNeedsCapsule': 'Un ciclo necesita al menos una cápsula.',
+  'errors.lastLoopCapsule':
+    'Un ciclo necesita al menos una cápsula. Añade una cápsula nueva antes de eliminar esta.',
+  'errors.missingCurrentCapsule':
+    'Elige una cápsula actual mientras queden cápsulas sin terminar.',
+  'assistant.privacyNoteOnDevice':
+    'Los mensajes permanecen en este dispositivo. El modelo no tiene acceso directo a la base de datos, los archivos ni el shell.',
+  'assistant.setupOnDeviceBody':
+    'Descarga un modelo en el dispositivo desde Ajustes para usar el asistente sin conexión.',
+  'assistant.actionSwitchCapsule': 'Mover el enfoque a «{text}».',
+  'assistant.resultCapsuleCurrent': 'Enfoque de la cápsula actualizado.',
+  'assistant.actionSetIntention': 'Fijar la meta de enfoque {period} en {duration}.',
+  'assistant.actionClearIntention': 'Borrar la meta de enfoque {period}.',
+  'assistant.resultIntentionUpdated': 'Meta de enfoque actualizada.',
+  'assistant.resultIntentionCleared': 'Meta de enfoque borrada.',
+  'settings.assistantOnDevice': 'En el dispositivo (sin conexión)',
+  'settings.assistantOnDeviceHint':
+    'Descarga un modelo una vez y ejecútalo completamente sin conexión. No se usa ninguna clave de API para el chat en el dispositivo.',
+  'settings.assistantOnDeviceWeb':
+    'Los modelos en el dispositivo están disponibles en las versiones de Android.',
+  'settings.edgeTierLight': '4 GB de RAM · LIGERO',
+  'settings.edgeTierBalanced': '6 GB de RAM · EQUILIBRADO',
+  'settings.edgeRam': '{ram} GB de RAM',
+  'settings.edgeContext': 'Contexto de {tokens}',
+  'settings.edgeDownload': 'Descargar',
+  'settings.edgeCancel': 'Cancelar',
+  'settings.edgeDelete': 'Eliminar',
+  'settings.edgeDeleteTitle': '¿Eliminar {model}?',
+  'settings.edgeDeleteBody':
+    'Esto libera {size}. Podrás volver a descargar el modelo más tarde.',
+  'settings.edgeUse': 'Usar',
+  'settings.edgeActive': 'ACTIVO',
+  'settings.edgeDownloading': 'Descargando {percent} %',
+  'settings.edgeVerifying': 'Verificando…',
+  'settings.edgeDownloadFailed': 'No se pudo descargar el modelo.',
+  'settings.edgeStorageBody':
+    'No hay suficiente espacio libre. Libera al menos {size} e inténtalo de nuevo.',
+  'settings.edgeChecksumFailed':
+    'La descarga no superó la verificación de integridad y se eliminó.',
+  'settings.edgeCellularTitle': '¿Descargar con datos móviles?',
+  'settings.edgeCellularBody':
+    'Este modelo ocupa {size}. Se recomienda Wi-Fi para la primera descarga.',
+  'settings.edgeActiveDeleted':
+    'El modelo activo en el dispositivo se eliminó. Elige o descarga otro modelo.',
+  'settings.edgeNoteQwen08':
+    'La opción más rápida; la mejor para dispositivos de 4 GB.',
+  'settings.edgeNoteLfm': 'Sigue bien las instrucciones en teléfonos con poca RAM.',
+  'settings.edgeNoteQwen2':
+    'El mejor equilibrio entre precisión de las llamadas a herramientas nativas y velocidad.',
+  'settings.edgeNoteGemma':
+    'La opción más grande. El artefacto Q4_K_M verificado ocupa 3,11 GB, por encima del objetivo original de 1,4–1,6 GB; se recomiendan 8 GB de RAM.',
 };

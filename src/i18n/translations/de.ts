@@ -1,8 +1,6 @@
 import type { TranslationEntry, TranslationKey } from '../types';
-import { en } from './en';
 
-export const de: Partial<Record<TranslationKey, TranslationEntry>> = {
-  ...en,
+export const de: Record<TranslationKey, TranslationEntry> = {
   'common.cancel': 'Abbrechen',
   'common.save': 'Speichern',
   'common.close': 'Schließen',
@@ -207,10 +205,10 @@ export const de: Partial<Record<TranslationKey, TranslationEntry>> = {
   'taskForm.under': 'Unter {parent}',
   'taskForm.titlePlaceholder': 'Titel der Aufgabe',
   'taskForm.descriptionPlaceholder': 'Beschreibung (optional)',
-  'taskPicker.title': 'Aufgaben-Kapsel auswählen',
-  'taskPicker.none': 'Keine Aufgaben-Kapsel (Loop-Kapseln bleiben lose)',
+  'taskPicker.title': 'Diesen Loop mit einer Aufgabe verknüpfen',
+  'taskPicker.none': 'Diesen Loop nicht mit einer Aufgabe verknüpfen',
   'taskPicker.closeA11y': 'Aufgabenauswahl schließen',
-  'taskPicker.empty': 'Noch keine Kapseln. Füge zuerst einer Aufgabe eine Kapsel hinzu.',
+  'taskPicker.empty': 'Noch keine Aufgaben mit Kapseln. Füge zuerst in „Aufgaben“ eine Kapsel unter einer Aufgabe hinzu.',
 
   'loopItem.currentFocusA11y': '{text}, aktueller Fokus',
   'loopItem.focusA11y': 'Fokus auf {text}',
@@ -234,13 +232,13 @@ export const de: Partial<Record<TranslationKey, TranslationEntry>> = {
   'loopStart.carryAllDone': 'Alles aus dem vorherigen Loop ist erledigt.',
   'loopStart.carryHint':
     'Tippe auf einen offenen Punkt, um ihn in diesen Loop zu übernehmen.',
-  'loopStart.taskCapsule': 'AUFGABEN-KAPSEL (OPTIONAL)',
-  'loopStart.chooseTaskA11y': 'Aufgaben-Kapsel für diesen Loop auswählen',
-  'loopStart.noTaskCapsule': 'Keine Aufgaben-Kapsel (lose Loop-Kapseln)',
+  'loopStart.taskCapsule': 'MIT EINER AUFGABE VERKNÜPFEN (OPTIONAL)',
+  'loopStart.chooseTaskA11y': 'Diesen Loop mit einer Aufgabe verknüpfen',
+  'loopStart.noTaskCapsule': 'Keine Aufgabe verknüpft',
   'loopStart.taskCapsuleHint':
-    'Loop-Kapseln werden unter dieser Aufgaben-Kapsel gruppiert.',
+    'Dieser Loop wird mit dieser Aufgabe verknüpft.',
   'loopStart.noTaskCapsuleHint':
-    'Keine Aufgaben-Kapsel – neue Loop-Kapseln bleiben lose und erscheinen unter Aufgaben.',
+    'Nicht verknüpft — Loop-Kapseln bleiben lose und erscheinen in „Aufgaben“.',
   'loopStart.addSuggested': 'Vorgeschlagenen Übertrag hinzufügen',
   'loopStart.previousRollForward': 'Vorherigen Übertrag hinzufügen: {text}',
   'loopStart.looseCapsules': 'LOSE KAPSELN',
@@ -774,4 +772,83 @@ export const de: Partial<Record<TranslationKey, TranslationEntry>> = {
     'Dieser Anbieter verwendet eine OpenAI-Kompatibilitätsschicht, die sich möglicherweise noch in der Beta-Phase befindet und weniger Funktionen unterstützt. Wenn Tool-Aufrufe fehlschlagen, versuche einen anderen Anbieter oder ein anderes Modell.',
   'settings.assistantOpenCodeHint':
     'Kostenlose Chat-Modelle von OpenCode funktionieren nur innerhalb von OpenCode. Für den API-Zugriff verwende ein kostenpflichtiges Modell oder ein Go-Abonnement.',
+
+  'timer.taskOverview': 'AUFGABENÜBERSICHT',
+  'loopStart.needCapsule':
+    'Füge mindestens eine Kapsel hinzu, um einen Loop zu starten.',
+  'loopStart.needCapsuleTitle': 'Zuerst eine Kapsel hinzufügen',
+  'loopStart.needCapsuleBody':
+    'Ein Loop braucht mindestens eine Kapsel. Füge hinzu, woran du arbeiten willst, und starte dann den Loop.',
+  'loopActive.currentHint':
+    'Das ist deine aktuelle Kapsel. Tippe auf eine andere Kapsel, um zu wechseln.',
+  'loopActive.allDoneTitle': 'Alle Kapseln sind erledigt',
+  'loopActive.allDoneBody':
+    'Füge unten eine neue Kapsel hinzu, um weiter fokussiert zu bleiben, oder schließe den Loop.',
+  'loopActive.lastCapsuleTitle': 'Mindestens eine Kapsel behalten',
+  'loopActive.lastCapsuleBody':
+    'Füge zuerst eine weitere Kapsel hinzu, dann kannst du diese löschen.',
+  'settings.vibration': 'Vibration',
+  'settings.vibrationBody': 'Wähle, wie das Telefon vibriert, wenn ein Loop endet.',
+  'settings.vibrationLong': 'Lang',
+  'settings.vibrationShort': 'Kurz',
+  'settings.sound': 'Benachrichtigungston',
+  'settings.soundBody':
+    'Wähle den Ton für Loop-Benachrichtigungen. Mit der Testschaltfläche kannst du ihn jetzt prüfen.',
+  'settings.soundDefault': 'Standard',
+  'settings.soundChime': 'Glocke',
+  'settings.testAlert': 'Testbenachrichtigung',
+  'notifications.testTitle': 'Hour Loop-Testbenachrichtigung',
+  'notifications.testBody':
+    'Wenn du dies siehst und hörst, funktionieren die Loop-Benachrichtigungen.',
+  'errors.loopNeedsCapsule': 'Ein Loop braucht mindestens eine Kapsel.',
+  'errors.lastLoopCapsule':
+    'Ein Loop braucht mindestens eine Kapsel. Füge eine neue Kapsel hinzu, bevor du diese löschst.',
+  'errors.missingCurrentCapsule':
+    'Wähle eine aktuelle Kapsel, solange noch unerledigte Kapseln übrig sind.',
+  'assistant.privacyNoteOnDevice':
+    'Nachrichten bleiben auf diesem Gerät. Das Modell hat keinen direkten Zugriff auf Datenbank, Dateien oder die Shell.',
+  'assistant.setupOnDeviceBody':
+    'Lade in den Einstellungen ein On-Device-Modell herunter, um den Offline-Assistenten zu nutzen.',
+  'assistant.actionSwitchCapsule': 'Fokus auf „{text}“ verschieben.',
+  'assistant.resultCapsuleCurrent': 'Kapsel-Fokus aktualisiert.',
+  'assistant.actionSetIntention': 'Setze das Fokusziel für {period} auf {duration}.',
+  'assistant.actionClearIntention': 'Lösche das Fokusziel für {period}.',
+  'assistant.resultIntentionUpdated': 'Fokusziel aktualisiert.',
+  'assistant.resultIntentionCleared': 'Fokusziel gelöscht.',
+  'settings.assistantOnDevice': 'Auf dem Gerät (offline)',
+  'settings.assistantOnDeviceHint':
+    'Lade ein Modell einmal herunter und führe es vollständig offline aus. Für den Chat auf dem Gerät wird kein API-Schlüssel verwendet.',
+  'settings.assistantOnDeviceWeb':
+    'Modelle auf dem Gerät sind in Android-Builds verfügbar.',
+  'settings.edgeTierLight': '4 GB RAM · LEICHT',
+  'settings.edgeTierBalanced': '6 GB RAM · AUSGEWOGEN',
+  'settings.edgeRam': '{ram} GB RAM',
+  'settings.edgeContext': '{tokens} Kontext',
+  'settings.edgeDownload': 'Herunterladen',
+  'settings.edgeCancel': 'Abbrechen',
+  'settings.edgeDelete': 'Löschen',
+  'settings.edgeDeleteTitle': '{model} löschen?',
+  'settings.edgeDeleteBody':
+    'Dadurch werden {size} freigegeben. Du kannst das Modell später erneut herunterladen.',
+  'settings.edgeUse': 'Verwenden',
+  'settings.edgeActive': 'AKTIV',
+  'settings.edgeDownloading': 'Wird heruntergeladen: {percent} %',
+  'settings.edgeVerifying': 'Wird überprüft…',
+  'settings.edgeDownloadFailed': 'Das Modell konnte nicht heruntergeladen werden.',
+  'settings.edgeStorageBody':
+    'Nicht genügend freier Speicher. Gib mindestens {size} frei und versuche es erneut.',
+  'settings.edgeChecksumFailed':
+    'Der Download hat die Integritätsprüfung nicht bestanden und wurde entfernt.',
+  'settings.edgeCellularTitle': 'Über mobile Daten herunterladen?',
+  'settings.edgeCellularBody':
+    'Dieses Modell ist {size} groß. Für den ersten Download wird Wi-Fi empfohlen.',
+  'settings.edgeActiveDeleted':
+    'Das aktive On-Device-Modell wurde gelöscht. Wähle ein anderes Modell oder lade eines herunter.',
+  'settings.edgeNoteQwen08': 'Schnellste Option; am besten für Geräte mit 4 GB RAM.',
+  'settings.edgeNoteLfm':
+    'Befolgt Anweisungen zuverlässig auf Telefonen mit wenig RAM.',
+  'settings.edgeNoteQwen2':
+    'Beste Balance aus Genauigkeit beim Tool-Aufruf und Geschwindigkeit.',
+  'settings.edgeNoteGemma':
+    'Größte Option. Das geprüfte Q4_K_M-Artefakt ist 3,11 GB groß und liegt über dem ursprünglichen Ziel von 1,4–1,6 GB; 8 GB RAM werden empfohlen.',
 };

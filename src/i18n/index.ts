@@ -39,7 +39,7 @@ export type { TranslationKey, TranslationParams } from './types';
 
 const dictionaries: Record<
   Language,
-  Partial<Record<TranslationKey, TranslationEntry>>
+  Record<TranslationKey, TranslationEntry>
 > = {
   en,
   ru,

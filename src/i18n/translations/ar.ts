@@ -1,6 +1,6 @@
 import type { TranslationEntry, TranslationKey } from '../types';
 
-export const ar: Partial<Record<TranslationKey, TranslationEntry>> = {
+export const ar: Record<TranslationKey, TranslationEntry> = {
   'common.cancel': 'إلغاء',
   'common.save': 'حفظ',
   'common.close': 'إغلاق',
@@ -212,11 +212,11 @@ export const ar: Partial<Record<TranslationKey, TranslationEntry>> = {
   'taskForm.under': 'ضمن {parent}',
   'taskForm.titlePlaceholder': 'عنوان المهمة',
   'taskForm.descriptionPlaceholder': 'الوصف (اختياري)',
-  'taskPicker.title': 'اختر كبسولة مهمة',
+  'taskPicker.title': 'ربط هذه الحلقة بمهمة',
   'taskPicker.none':
-    'بلا كبسولة مهمة (تبقى كبسولات الحلقة حرة)',
+    'عدم ربط هذه الحلقة بمهمة',
   'taskPicker.closeA11y': 'إغلاق منتقي المهام',
-  'taskPicker.empty': 'لا كبسولات بعد. أضف كبسولة إلى مهمة أولًا.',
+  'taskPicker.empty': 'لا توجد مهام بها كبسولات بعد. أضف كبسولة داخل مهمة في تبويب المهام.',
 
   'loopItem.currentFocusA11y': '{text}، التركيز الحالي',
   'loopItem.focusA11y': 'التركيز على {text}',
@@ -240,13 +240,13 @@ export const ar: Partial<Record<TranslationKey, TranslationEntry>> = {
   'loopStart.carryAllDone': 'كل ما في الحلقة السابقة مكتمل.',
   'loopStart.carryHint':
     'انقر على عنصر غير مكتمل لترحيله إلى هذه الحلقة.',
-  'loopStart.taskCapsule': 'كبسولة المهمة (اختياري)',
-  'loopStart.chooseTaskA11y': 'اختر كبسولة مهمة لهذه الحلقة',
-  'loopStart.noTaskCapsule': 'بلا كبسولة مهمة (كبسولات حلقة حرة)',
+  'loopStart.taskCapsule': 'ربط بمهمة (اختياري)',
+  'loopStart.chooseTaskA11y': 'ربط هذه الحلقة بمهمة',
+  'loopStart.noTaskCapsule': 'لا توجد مهمة مرتبطة',
   'loopStart.taskCapsuleHint':
-    'تُجمّع كبسولات الحلقة تحت كبسولة المهمة هذه.',
+    'ستُربط هذه الحلقة بهذه المهمة.',
   'loopStart.noTaskCapsuleHint':
-    'بلا كبسولة مهمة — تبقى كبسولات الحلقة الجديدة حرة وتظهر في المهام.',
+    'غير مرتبط — ستبقى كبسولات الحلقة حرة وتظهر في المهام.',
   'loopStart.addSuggested': 'إضافة الترحيل المقترح',
   'loopStart.previousRollForward': 'إضافة الترحيل السابق: {text}',
   'loopStart.looseCapsules': 'كبسولات حرة',
@@ -864,4 +864,17 @@ export const ar: Partial<Record<TranslationKey, TranslationEntry>> = {
     'أفضل توازن بين دقة استدعاء الأدوات والسرعة.',
   'settings.edgeNoteGemma':
     'الخيار الأكبر. ملف Q4_K_M الذي تم التحقق منه بحجم 3.11 GB، أعلى من الهدف الأصلي 1.4–1.6 GB؛ يُنصح بذاكرة 8 GB.',
+
+  'timer.taskOverview': 'نظرة عامة على المهام',
+  'settings.vibration': 'الاهتزاز',
+  'settings.vibrationBody': 'اختر كيفية اهتزاز الهاتف عند انتهاء الحلقة.',
+  'settings.vibrationLong': 'طويل',
+  'settings.vibrationShort': 'قصير',
+  'settings.sound': 'صوت التنبيه',
+  'settings.soundBody': 'اختر صوت تنبيهات الحلقة. يتيح لك زر الاختبار تجربته الآن.',
+  'settings.soundDefault': 'افتراضي',
+  'settings.soundChime': 'رنين',
+  'settings.testAlert': 'اختبار التنبيه',
+  'notifications.testTitle': 'تنبيه تجريبي من Hour Loop',
+  'notifications.testBody': 'إذا كنت ترى هذا وتسمعه، فتنبيهات الحلقات تعمل.',
 };

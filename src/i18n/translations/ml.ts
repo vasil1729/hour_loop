@@ -1,8 +1,6 @@
 import type { TranslationEntry, TranslationKey } from '../types';
-import { en } from './en';
 
-export const ml: Partial<Record<TranslationKey, TranslationEntry>> = {
-  ...en,
+export const ml: Record<TranslationKey, TranslationEntry> = {
   'common.cancel': 'റദ്ദാക്കുക',
   'common.save': 'സംരക്ഷിക്കുക',
   'common.close': 'അടയ്ക്കുക',
@@ -197,12 +195,12 @@ export const ml: Partial<Record<TranslationKey, TranslationEntry>> = {
   'taskForm.under': '{parent}-ന് കീഴിൽ',
   'taskForm.titlePlaceholder': 'ടാസ്ക് ശീർഷകം',
   'taskForm.descriptionPlaceholder': 'വിവരണം (ഓപ്ഷണൽ)',
-  'taskPicker.title': 'ഒരു ടാസ്ക് ക്യാപ്സ്യൂൾ തിരഞ്ഞെടുക്കുക',
+  'taskPicker.title': 'ഈ ലൂപ്പ് ഒരു ടാസ്കിലേക്ക് ലിങ്ക് ചെയ്യുക',
   'taskPicker.none':
-    'ടാസ്ക് ക്യാപ്സ്യൂൾ ഇല്ല (ലൂപ്പ് ക്യാപ്സ്യൂളുകൾ സ്വതന്ത്രമായി തുടരും)',
+    'ഈ ലൂപ്പ് ഒരു ടാസ്കിലേക്ക് ലിങ്ക് ചെയ്യരുത്',
   'taskPicker.closeA11y': 'ടാസ്ക് തിരഞ്ഞെടുക്കൽ അടയ്ക്കുക',
   'taskPicker.empty':
-    'ഇതുവരെ ക്യാപ്സ്യൂളുകളില്ല. ആദ്യം ഒരു ടാസ്കിലേക്ക് ക്യാപ്സ്യൂൾ ചേർക്കുക.',
+    'ഇതുവരെ ക്യാപ്സ്യൂളുള്ള ടാസ്കുകളില്ല. ആദ്യം ടാസ്കുകൾ ടാബിൽ ഒരു ടാസ്കിന് കീഴിൽ ക്യാപ്സ്യൂൾ ചേർക്കുക.',
 
   'loopItem.currentFocusA11y': '{text}, നിലവിലെ ഫോക്കസ്',
   'loopItem.focusA11y': '{text}-ൽ ഫോക്കസ് ചെയ്യുക',
@@ -226,15 +224,15 @@ export const ml: Partial<Record<TranslationKey, TranslationEntry>> = {
   'loopStart.carryAllDone': 'മുമ്പത്തെ ലൂപ്പിലെ എല്ലാം പൂർത്തിയായി.',
   'loopStart.carryHint':
     'പൂർത്തിയാകാത്ത ഒരു ഇനം ഈ ലൂപ്പിലേക്ക് കൊണ്ടുവരാൻ തൊടുക.',
-  'loopStart.taskCapsule': 'ടാസ്ക് ക്യാപ്സ്യൂൾ (ഓപ്ഷണൽ)',
+  'loopStart.taskCapsule': 'ഒരു ടാസ്കിലേക്ക് ലിങ്ക് ചെയ്യുക (ഓപ്ഷണൽ)',
   'loopStart.chooseTaskA11y':
-    'ഈ ലൂപ്പിനായി ഒരു ടാസ്ക് ക്യാപ്സ്യൂൾ തിരഞ്ഞെടുക്കുക',
+    'ഈ ലൂപ്പ് ഒരു ടാസ്കിലേക്ക് ലിങ്ക് ചെയ്യുക',
   'loopStart.noTaskCapsule':
-    'ടാസ്ക് ക്യാപ്സ്യൂൾ ഇല്ല (സ്വതന്ത്ര ലൂപ്പ് ക്യാപ്സ്യൂളുകൾ)',
+    'ടാസ്ക് ലിങ്ക് ചെയ്തിട്ടില്ല',
   'loopStart.taskCapsuleHint':
-    'ലൂപ്പ് ക്യാപ്സ്യൂളുകൾ ഈ ടാസ്ക് ക്യാപ്സ്യൂളിന് കീഴിൽ ഗ്രൂപ്പ് ചെയ്യും.',
+    'ഈ ലൂപ്പ് ഈ ടാസ്കിലേക്ക് ലിങ്ക് ചെയ്യും.',
   'loopStart.noTaskCapsuleHint':
-    'ടാസ്ക് ക്യാപ്സ്യൂൾ ഇല്ല — പുതിയ ലൂപ്പ് ക്യാപ്സ്യൂളുകൾ സ്വതന്ത്രമായി തുടരുകയും ടാസ്ക്കുകളിൽ കാണുകയും ചെയ്യും.',
+    'ലിങ്ക് ചെയ്തിട്ടില്ല — ലൂപ്പ് ക്യാപ്സ്യൂളുകൾ സ്വതന്ത്രമായി നിൽക്കും, ടാസ്കുകളിൽ കാണും.',
   'loopStart.addSuggested': 'നിർദ്ദേശിച്ച കൈമാറ്റം ചേർക്കുക',
   'loopStart.previousRollForward': 'മുമ്പത്തെ കൈമാറ്റം ചേർക്കുക: {text}',
   'loopStart.looseCapsules': 'സ്വതന്ത്ര ക്യാപ്സ്യൂളുകൾ',
@@ -793,4 +791,71 @@ export const ml: Partial<Record<TranslationKey, TranslationEntry>> = {
     'ഈ ദാതാവ് ബീറ്റ ആയിരിക്കാവുന്നതും കുറഞ്ഞ സവിശേഷതകൾ പിന്തുണയ്ക്കാവുന്നതുമായ OpenAI അനുയോജ്യതാ ലെയർ ഉപയോഗിക്കുന്നു. ടൂൾ കോൾ പരാജയപ്പെട്ടാൽ മറ്റൊരു ദാതാവോ മോഡലോ പരീക്ഷിക്കുക.',
   'settings.assistantOpenCodeHint':
     'OpenCode സൗജന്യ ചാറ്റ് മോഡലുകൾ OpenCode-നുള്ളിൽ മാത്രമേ പ്രവർത്തിക്കൂ. API ആക്സസിനായി പണമടച്ച മോഡലോ Go സബ്സ്ക്രിപ്ഷനോ ഉപയോഗിക്കുക.',
+
+  'common.italian': 'Italiano',
+  'common.french': 'Français',
+  'common.spanish': 'Español',
+  'common.portuguese': 'Português',
+  'common.persian': 'فارسی',
+  'common.german': 'Deutsch',
+  'timer.taskOverview': 'ടാസ്ക് അവലോകനം',
+  'settings.vibration': 'വൈബ്രേഷൻ',
+  'settings.vibrationBody':
+    'ഒരു ലൂപ്പ് അവസാനിക്കുമ്പോൾ ഫോൺ എങ്ങനെ വൈബ്രേറ്റ് ചെയ്യണമെന്ന് തിരഞ്ഞെടുക്കുക.',
+  'settings.vibrationLong': 'നീണ്ട',
+  'settings.vibrationShort': 'ചെറിയ',
+  'settings.sound': 'അലേർട്ട് ശബ്ദം',
+  'settings.soundBody':
+    'ലൂപ്പ് അലേർട്ടുകൾക്കുള്ള ശബ്ദം തിരഞ്ഞെടുക്കുക. ടെസ്റ്റ് ബട്ടൺ ഉപയോഗിച്ച് ഇപ്പോൾ തന്നെ അത് പരിശോധിക്കാം.',
+  'settings.soundDefault': 'സ്ഥിരസ്ഥിതി',
+  'settings.soundChime': 'മണി',
+  'settings.testAlert': 'അലേർട്ട് പരിശോധിക്കുക',
+  'notifications.testTitle': 'Hour Loop ടെസ്റ്റ് അലേർട്ട്',
+  'notifications.testBody':
+    'ഇത് കാണാനും കേൾക്കാനും കഴിയുന്നുവെങ്കിൽ, ലൂപ്പ് അലേർട്ടുകൾ പ്രവർത്തിക്കുന്നു.',
+  'assistant.privacyNoteOnDevice':
+    'സന്ദേശങ്ങൾ ഈ ഉപകരണത്തിൽ തന്നെ തുടരും. മോഡലിന് ഡാറ്റാബേസ്, ഫയലുകൾ, അല്ലെങ്കിൽ ഷെല്ലിലേക്ക് നേരിട്ടുള്ള പ്രവേശനമില്ല.',
+  'assistant.setupOnDeviceBody':
+    'ഓഫ്‌ലൈൻ അസിസ്റ്റന്റ് ഉപയോഗിക്കാൻ ക്രമീകരണങ്ങളിൽ ഒരു ഓൺ-ഡിവൈസ് മോഡൽ ഡൗൺലോഡ് ചെയ്യുക.',
+  'assistant.actionSwitchCapsule': 'ഫോക്കസ് “{text}” എന്നതിലേക്ക് മാറ്റുക.',
+  'assistant.resultCapsuleCurrent': 'ക്യാപ്സ്യൂൾ ഫോക്കസ് അപ്‌ഡേറ്റ് ചെയ്തു.',
+  'assistant.actionSetIntention':
+    '{period} ഫോക്കസ് ലക്ഷ്യം {duration} ആയി സെറ്റ് ചെയ്യുക.',
+  'assistant.actionClearIntention': '{period} ഫോക്കസ് ലക്ഷ്യം മായ്ക്കുക.',
+  'assistant.resultIntentionUpdated': 'ഫോക്കസ് ലക്ഷ്യം അപ്‌ഡേറ്റ് ചെയ്തു.',
+  'assistant.resultIntentionCleared': 'ഫോക്കസ് ലക്ഷ്യം മായ്ച്ചു.',
+  'settings.assistantOnDevice': 'ഉപകരണത്തിൽ (ഓഫ്‌ലൈൻ)',
+  'settings.assistantOnDeviceHint':
+    'ഒരു മോഡൽ ഒരിക്കൽ ഡൗൺലോഡ് ചെയ്ത് പൂർണ്ണമായും ഓഫ്‌ലൈനായി പ്രവർത്തിപ്പിക്കുക. ഓൺ-ഡിവൈസ് ചാറ്റിന് API കീ ഉപയോഗിക്കുന്നില്ല.',
+  'settings.assistantOnDeviceWeb': 'ഓൺ-ഡിവൈസ് മോഡലുകൾ Android ബിൽഡുകളിൽ ലഭ്യമാണ്.',
+  'settings.edgeTierLight': '4 GB RAM · ലഘു',
+  'settings.edgeTierBalanced': '6 GB RAM · സന്തുലിതം',
+  'settings.edgeRam': '{ram} GB RAM',
+  'settings.edgeContext': '{tokens} സന്ദർഭം',
+  'settings.edgeDownload': 'ഡൗൺലോഡ്',
+  'settings.edgeCancel': 'റദ്ദാക്കുക',
+  'settings.edgeDelete': 'ഇല്ലാതാക്കുക',
+  'settings.edgeDeleteTitle': '{model} ഇല്ലാതാക്കണോ?',
+  'settings.edgeDeleteBody':
+    'ഇത് {size} ഒഴിവാക്കും. പിന്നീട് മോഡൽ വീണ്ടും ഡൗൺലോഡ് ചെയ്യാം.',
+  'settings.edgeUse': 'ഉപയോഗിക്കുക',
+  'settings.edgeActive': 'സജീവം',
+  'settings.edgeDownloading': '{percent}% ഡൗൺലോഡ് ചെയ്യുന്നു',
+  'settings.edgeVerifying': 'പരിശോധിക്കുന്നു…',
+  'settings.edgeDownloadFailed': 'മോഡൽ ഡൗൺലോഡ് ചെയ്യാനായില്ല.',
+  'settings.edgeStorageBody':
+    'മതിയായ ഇടമില്ല. കുറഞ്ഞത് {size} ഒഴിവാക്കി വീണ്ടും ശ്രമിക്കുക.',
+  'settings.edgeChecksumFailed':
+    'ഡൗൺലോഡ് സമഗ്രതാ പരിശോധനയിൽ പരാജയപ്പെട്ടു, നീക്കം ചെയ്തു.',
+  'settings.edgeCellularTitle': 'മൊബൈൽ ഡാറ്റ ഉപയോഗിച്ച് ഡൗൺലോഡ് ചെയ്യണോ?',
+  'settings.edgeCellularBody':
+    'ഈ മോഡൽ {size} ആണ്. ആദ്യ ഡൗൺലോഡിന് Wi-Fi ശുപാർശ ചെയ്യുന്നു.',
+  'settings.edgeActiveDeleted':
+    'ഉപകരണത്തിലെ സജീവ മോഡൽ ഇല്ലാതാക്കി. മറ്റൊരു മോഡൽ തിരഞ്ഞെടുക്കുകയോ ഡൗൺലോഡ് ചെയ്യുകയോ ചെയ്യുക.',
+  'settings.edgeNoteQwen08': 'വേഗതയേറിയ ഓപ്ഷൻ; 4 GB ഉപകരണങ്ങൾക്ക് ഏറ്റവും അനുയോജ്യം.',
+  'settings.edgeNoteLfm': 'കുറഞ്ഞ RAM ഫോണുകളിൽ നിർദ്ദേശങ്ങൾ നന്നായി പിന്തുടരുന്നു.',
+  'settings.edgeNoteQwen2':
+    'നേറ്റീവ് ടൂൾ വിളി കൃത്യതയുടെയും വേഗതയുടെയും മികച്ച സന്തുലനം.',
+  'settings.edgeNoteGemma':
+    'ഏറ്റവും വലിയ ഓപ്ഷൻ. സ്ഥിരീകരിച്ച Q4_K_M ഫയൽ 3.11 GB ആണ്; യഥാർത്ഥ 1.4–1.6 GB ലക്ഷ്യത്തേക്കാൾ കൂടുതലാണ്; 8 GB RAM ശുപാർശ ചെയ്യുന്നു.',
 }

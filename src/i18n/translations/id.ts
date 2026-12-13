@@ -1,8 +1,6 @@
 import type { TranslationEntry, TranslationKey } from '../types';
-import { en } from './en';
 
-export const id: Partial<Record<TranslationKey, TranslationEntry>> = {
-  ...en,
+export const id: Record<TranslationKey, TranslationEntry> = {
   'common.cancel': 'Batal',
   'common.save': 'Simpan',
   'common.close': 'Tutup',
@@ -794,4 +792,63 @@ export const id: Partial<Record<TranslationKey, TranslationEntry>> = {
     'Penyedia ini menggunakan lapisan kompatibilitas OpenAI yang mungkin masih beta dan mendukung lebih sedikit fitur. Jika pemanggilan alat gagal, coba penyedia atau model lain.',
   'settings.assistantOpenCodeHint':
     'Model obrolan gratis OpenCode hanya berfungsi di dalam OpenCode. Gunakan model berbayar atau langganan Go untuk akses API.',
+
+  'timer.taskOverview': 'RINGKASAN TUGAS',
+  'settings.vibration': 'Getaran',
+  'settings.vibrationBody': 'Pilih cara ponsel bergetar saat loop selesai.',
+  'settings.vibrationLong': 'Panjang',
+  'settings.vibrationShort': 'Pendek',
+  'settings.sound': 'Suara peringatan',
+  'settings.soundBody':
+    'Pilih suara untuk peringatan loop. Tombol uji memungkinkan Anda mendengarkannya sekarang.',
+  'settings.soundDefault': 'Default',
+  'settings.soundChime': 'Lonceng',
+  'settings.testAlert': 'Uji peringatan',
+  'notifications.testTitle': 'Peringatan uji Hour Loop',
+  'notifications.testBody':
+    'Jika Anda melihat dan mendengar ini, peringatan loop berfungsi.',
+  'assistant.privacyNoteOnDevice':
+    'Pesan tetap di perangkat ini. Model tidak memiliki akses langsung ke database, file, atau shell.',
+  'assistant.setupOnDeviceBody':
+    'Unduh model di perangkat di Pengaturan untuk menggunakan asisten offline.',
+  'assistant.actionSwitchCapsule': 'Pindahkan fokus ke “{text}”.',
+  'assistant.resultCapsuleCurrent': 'Fokus kapsul diperbarui.',
+  'assistant.actionSetIntention': 'Tetapkan target fokus {period} ke {duration}.',
+  'assistant.actionClearIntention': 'Hapus target fokus {period}.',
+  'assistant.resultIntentionUpdated': 'Target fokus diperbarui.',
+  'assistant.resultIntentionCleared': 'Target fokus dihapus.',
+  'settings.assistantOnDevice': 'Di perangkat (offline)',
+  'settings.assistantOnDeviceHint':
+    'Unduh model sekali dan jalankan sepenuhnya offline. Tidak ada kunci API yang digunakan untuk obrolan di perangkat.',
+  'settings.assistantOnDeviceWeb': 'Model di perangkat tersedia di build Android.',
+  'settings.edgeTierLight': 'RAM 4 GB · RINGAN',
+  'settings.edgeTierBalanced': 'RAM 6 GB · SEIMBANG',
+  'settings.edgeRam': 'RAM {ram} GB',
+  'settings.edgeContext': 'Konteks {tokens}',
+  'settings.edgeDownload': 'Unduh',
+  'settings.edgeCancel': 'Batal',
+  'settings.edgeDelete': 'Hapus',
+  'settings.edgeDeleteTitle': 'Hapus {model}?',
+  'settings.edgeDeleteBody':
+    'Ini membebaskan {size}. Anda dapat mengunduh model lagi nanti.',
+  'settings.edgeUse': 'Gunakan',
+  'settings.edgeActive': 'AKTIF',
+  'settings.edgeDownloading': 'Mengunduh {percent}%',
+  'settings.edgeVerifying': 'Memverifikasi…',
+  'settings.edgeDownloadFailed': 'Tidak dapat mengunduh model.',
+  'settings.edgeStorageBody':
+    'Ruang kosong tidak cukup. Bebaskan setidaknya {size} dan coba lagi.',
+  'settings.edgeChecksumFailed':
+    'Unduhan gagal verifikasi integritas dan telah dihapus.',
+  'settings.edgeCellularTitle': 'Unduh melalui data seluler?',
+  'settings.edgeCellularBody':
+    'Model ini berukuran {size}. Wi-Fi disarankan untuk unduhan pertama.',
+  'settings.edgeActiveDeleted':
+    'Model aktif di perangkat telah dihapus. Pilih atau unduh model lain.',
+  'settings.edgeNoteQwen08': 'Opsi tercepat; paling cocok untuk perangkat 4 GB.',
+  'settings.edgeNoteLfm': 'Mengikuti instruksi dengan baik di ponsel RAM rendah.',
+  'settings.edgeNoteQwen2':
+    'Keseimbangan terbaik antara akurasi pemanggilan alat bawaan dan kecepatan.',
+  'settings.edgeNoteGemma':
+    'Opsi terbesar. Artefak Q4_K_M terverifikasi berukuran 3,11 GB, di atas target awal 1,4–1,6 GB; RAM 8 GB disarankan.',
 } as const;

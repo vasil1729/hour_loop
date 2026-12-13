@@ -1,8 +1,6 @@
 import type { TranslationEntry, TranslationKey } from '../types';
-import { en } from './en';
 
-export const ta: Partial<Record<TranslationKey, TranslationEntry>> = {
-  ...en,
+export const ta: Record<TranslationKey, TranslationEntry> = {
   'common.cancel': 'ரத்து செய்',
   'common.save': 'சேமி',
   'common.close': 'மூடு',
@@ -698,4 +696,65 @@ export const ta: Partial<Record<TranslationKey, TranslationEntry>> = {
   'settings.assistantCustomHint': 'HTTPS OpenAI-இணக்கமான endpoint பயன்படுத்தவும். அந்த லேபிளைப் பயன்படுத்துவதால் மட்டும் இணக்கம் உறுதி செய்யப்படாது.',
   'settings.assistantCompatibilityNote': 'இந்த வழங்குநர் OpenAI இணக்க அடுக்கைப் பயன்படுத்துகிறது; அது beta ஆக இருக்கலாம், குறைந்த அம்சங்களை ஆதரிக்கலாம். tool calling தோல்வியடைந்தால் வேறு வழங்குநர் அல்லது மாதிரியை முயற்சிக்கவும்.',
   'settings.assistantOpenCodeHint': 'OpenCode இலவச chat மாதிரிகள் OpenCodeக்குள் மட்டுமே வேலை செய்யும். API அணுகலுக்கு கட்டண மாதிரி அல்லது Go சந்தாவைப் பயன்படுத்தவும்.',
+
+  'timer.taskOverview': 'பணி மேலோட்டம்',
+  'settings.vibration': 'அதிர்வு',
+  'settings.vibrationBody':
+    'ஒரு லூப் முடிந்ததும் மொபைல் எவ்வாறு அதிர வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்.',
+  'settings.vibrationLong': 'நீண்ட',
+  'settings.vibrationShort': 'குறுகிய',
+  'settings.sound': 'எச்சரிக்கை ஒலி',
+  'settings.soundBody':
+    'லூப் எச்சரிக்கைகளுக்கான ஒலியைத் தேர்ந்தெடுக்கவும். சோதனை பொத்தான் மூலம் இப்போதே கேட்கலாம்.',
+  'settings.soundDefault': 'இயல்பு',
+  'settings.soundChime': 'மணி',
+  'settings.testAlert': 'எச்சரிக்கையைச் சோதிக்கவும்',
+  'notifications.testTitle': 'Hour Loop சோதனை எச்சரிக்கை',
+  'notifications.testBody':
+    'இதைப் பார்க்கவும் கேட்கவும் முடிந்தால், லூப் எச்சரிக்கைகள் வேலை செய்கின்றன.',
+  'assistant.privacyNoteOnDevice':
+    'செய்திகள் இந்தச் சாதனத்திலேயே இருக்கும். மாடலுக்கு தரவுத்தளம், கோப்புகள் அல்லது shellக்கு நேரடி அணுகல் இல்லை.',
+  'assistant.setupOnDeviceBody':
+    'ஆஃப்லைன் உதவியாளரைப் பயன்படுத்த அமைப்புகளில் சாதன மாடலைப் பதிவிறக்கவும்.',
+  'assistant.actionSwitchCapsule': 'கவனத்தை “{text}”க்கு நகர்த்து.',
+  'assistant.resultCapsuleCurrent': 'கேப்சூல் கவனம் புதுப்பிக்கப்பட்டது.',
+  'assistant.actionSetIntention': '{period} கவன இலக்கை {duration} ஆக அமைக்கவும்.',
+  'assistant.actionClearIntention': '{period} கவன இலக்கை அழிக்கவும்.',
+  'assistant.resultIntentionUpdated': 'கவன இலக்கு புதுப்பிக்கப்பட்டது.',
+  'assistant.resultIntentionCleared': 'கவன இலக்கு அழிக்கப்பட்டது.',
+  'settings.assistantOnDevice': 'சாதனத்தில் (ஆஃப்லைன்)',
+  'settings.assistantOnDeviceHint':
+    'ஒரு மாடலை ஒருமுறை பதிவிறக்கி முழுவதும் ஆஃப்லைனில் இயக்கவும். சாதன அரட்டைக்கு API விசை பயன்படுத்தப்படாது.',
+  'settings.assistantOnDeviceWeb': 'சாதன மாடல்கள் Android பதிப்புகளில் கிடைக்கின்றன.',
+  'settings.edgeTierLight': '4 GB RAM · லேசானது',
+  'settings.edgeTierBalanced': '6 GB RAM · சமநிலை',
+  'settings.edgeRam': '{ram} GB RAM',
+  'settings.edgeContext': '{tokens} சூழல்',
+  'settings.edgeDownload': 'பதிவிறக்கம்',
+  'settings.edgeCancel': 'ரத்து',
+  'settings.edgeDelete': 'நீக்கு',
+  'settings.edgeDeleteTitle': '{model}ஐ நீக்கவா?',
+  'settings.edgeDeleteBody':
+    'இது {size} விடுவிக்கும். பிறகு மாடலை மீண்டும் பதிவிறக்கலாம்.',
+  'settings.edgeUse': 'பயன்படுத்து',
+  'settings.edgeActive': 'செயலில்',
+  'settings.edgeDownloading': '{percent}% பதிவிறக்குகிறது',
+  'settings.edgeVerifying': 'சரிபார்க்கிறது…',
+  'settings.edgeDownloadFailed': 'மாடலைப் பதிவிறக்க முடியவில்லை.',
+  'settings.edgeStorageBody':
+    'போதுமான இடம் இல்லை. குறைந்தது {size} விடுவித்து மீண்டும் முயற்சிக்கவும்.',
+  'settings.edgeChecksumFailed':
+    'பதிவிறக்கம் ஒருமைப்பாட்டுச் சரிபார்ப்பில் தோல்வியடைந்து நீக்கப்பட்டது.',
+  'settings.edgeCellularTitle': 'மொபைல் தரவில் பதிவிறக்கவா?',
+  'settings.edgeCellularBody':
+    'இந்த மாடல் {size}. முதல் பதிவிறக்கத்திற்கு Wi-Fi பரிந்துரைக்கப்படுகிறது.',
+  'settings.edgeActiveDeleted':
+    'செயலில் உள்ள சாதன மாடல் நீக்கப்பட்டது. வேறொரு மாடலைத் தேர்ந்தெடுக்கவும் அல்லது பதிவிறக்கவும்.',
+  'settings.edgeNoteQwen08':
+    'வேகமான விருப்பம்; 4 GB சாதனங்களுக்கு மிகவும் பொருத்தமானது.',
+  'settings.edgeNoteLfm': 'குறைந்த RAM மொபைல்களில் அறிவுறுத்தல்களை நன்கு பின்பற்றும்.',
+  'settings.edgeNoteQwen2':
+    'சொந்தக் கருவி அழைப்பு துல்லியத்திற்கும் வேகத்திற்கும் சிறந்த சமநிலை.',
+  'settings.edgeNoteGemma':
+    'மிகப்பெரிய விருப்பம். சரிபார்க்கப்பட்ட Q4_K_M கோப்பு 3.11 GB; அசல் 1.4–1.6 GB இலக்கை விட அதிகம்; 8 GB RAM பரிந்துரைக்கப்படுகிறது.',
 } as const;

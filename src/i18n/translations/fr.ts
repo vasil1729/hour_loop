@@ -1,8 +1,6 @@
 import type { TranslationEntry, TranslationKey } from '../types';
-import { en } from './en';
 
-export const fr: Partial<Record<TranslationKey, TranslationEntry>> = {
-  ...en,
+export const fr: Record<TranslationKey, TranslationEntry> = {
   'common.cancel': 'Annuler',
   'common.save': 'Enregistrer',
   'common.close': 'Fermer',
@@ -208,10 +206,10 @@ export const fr: Partial<Record<TranslationKey, TranslationEntry>> = {
   'taskForm.under': 'Sous {parent}',
   'taskForm.titlePlaceholder': 'Titre de la tâche',
   'taskForm.descriptionPlaceholder': 'Description (facultative)',
-  'taskPicker.title': 'Choisir une capsule de tâche',
-  'taskPicker.none': 'Aucune capsule de tâche (les capsules de boucle restent libres)',
+  'taskPicker.title': 'Lier cette boucle à une tâche',
+  'taskPicker.none': 'Ne pas lier cette boucle à une tâche',
   'taskPicker.closeA11y': 'Fermer le sélecteur de tâche',
-  'taskPicker.empty': 'Aucune capsule. Ajoutez d’abord une capsule à une tâche.',
+  'taskPicker.empty': 'Aucune tâche avec des capsules. Ajoutez d’abord une capsule sous une tâche dans l’onglet Tâches.',
 
   'loopItem.currentFocusA11y': '{text}, concentration actuelle',
   'loopItem.focusA11y': 'Se concentrer sur {text}',
@@ -235,13 +233,13 @@ export const fr: Partial<Record<TranslationKey, TranslationEntry>> = {
   'loopStart.carryAllDone': 'Tout a été fait dans la boucle précédente.',
   'loopStart.carryHint':
     'Touchez un élément inachevé pour le reprendre dans cette boucle.',
-  'loopStart.taskCapsule': 'CAPSULE DE TÂCHE (FACULTATIVE)',
-  'loopStart.chooseTaskA11y': 'Choisir une capsule de tâche pour cette boucle',
-  'loopStart.noTaskCapsule': 'Aucune capsule de tâche (capsules de boucle libres)',
+  'loopStart.taskCapsule': 'LIER À UNE TÂCHE (FACULTATIF)',
+  'loopStart.chooseTaskA11y': 'Lier cette boucle à une tâche',
+  'loopStart.noTaskCapsule': 'Aucune tâche liée',
   'loopStart.taskCapsuleHint':
-    'Les capsules de boucle sont regroupées sous cette capsule de tâche.',
+    'Cette boucle sera liée à cette tâche.',
   'loopStart.noTaskCapsuleHint':
-    'Aucune capsule de tâche — les nouvelles capsules de boucle restent libres et apparaissent dans Tâches.',
+    'Non liée — les capsules de boucle restent libres et apparaissent dans Tâches.',
   'loopStart.addSuggested': 'Ajouter le report suggéré',
   'loopStart.previousRollForward': 'Ajouter le report précédent : {text}',
   'loopStart.looseCapsules': 'CAPSULES LIBRES',
@@ -799,4 +797,85 @@ export const fr: Partial<Record<TranslationKey, TranslationEntry>> = {
     'Ce fournisseur utilise une couche de compatibilité OpenAI qui peut être en version bêta et prendre en charge moins de fonctionnalités. Si l’appel d’outils échoue, essayez un autre fournisseur ou modèle.',
   'settings.assistantOpenCodeHint':
     'Les modèles de chat gratuits d’OpenCode fonctionnent uniquement dans OpenCode. Utilisez un modèle payant ou un abonnement Go pour accéder à l’API.',
+
+  'timer.taskOverview': 'APERÇU DES TÂCHES',
+  'loopStart.needCapsule': 'Ajoutez au moins une capsule pour démarrer une boucle.',
+  'loopStart.needCapsuleTitle': 'Ajoutez d’abord une capsule',
+  'loopStart.needCapsuleBody':
+    'Une boucle a besoin d’au moins une capsule. Ajoutez ce sur quoi vous allez travailler, puis démarrez la boucle.',
+  'loopActive.currentHint':
+    'Voici votre capsule actuelle. Touchez une autre capsule pour changer.',
+  'loopActive.allDoneTitle': 'Toutes les capsules sont terminées',
+  'loopActive.allDoneBody':
+    'Ajoutez une nouvelle capsule ci-dessous pour continuer à vous concentrer, ou clôturez la boucle.',
+  'loopActive.lastCapsuleTitle': 'Gardez au moins une capsule',
+  'loopActive.lastCapsuleBody':
+    'Ajoutez d’abord une autre capsule, puis vous pourrez supprimer celle-ci.',
+  'settings.vibration': 'Vibration',
+  'settings.vibrationBody':
+    'Choisissez comment le téléphone vibre lorsqu’une boucle se termine.',
+  'settings.vibrationLong': 'Longue',
+  'settings.vibrationShort': 'Courte',
+  'settings.sound': 'Son d’alerte',
+  'settings.soundBody':
+    'Choisissez le son des alertes de boucle. Le bouton de test vous permet de l’écouter maintenant.',
+  'settings.soundDefault': 'Par défaut',
+  'settings.soundChime': 'Carillon',
+  'settings.testAlert': 'Tester l’alerte',
+  'notifications.testTitle': 'Alerte de test Hour Loop',
+  'notifications.testBody':
+    'Si vous voyez et entendez ceci, les alertes de boucle fonctionnent.',
+  'errors.loopNeedsCapsule': 'Une boucle a besoin d’au moins une capsule.',
+  'errors.lastLoopCapsule':
+    'Une boucle a besoin d’au moins une capsule. Ajoutez une nouvelle capsule avant de supprimer celle-ci.',
+  'errors.missingCurrentCapsule':
+    'Choisissez une capsule actuelle tant qu’il reste des capsules inachevées.',
+  'assistant.privacyNoteOnDevice':
+    'Les messages restent sur cet appareil. Le modèle n’a aucun accès direct à la base de données, aux fichiers ni au shell.',
+  'assistant.setupOnDeviceBody':
+    'Téléchargez un modèle sur l’appareil dans les Réglages pour utiliser l’assistant hors ligne.',
+  'assistant.actionSwitchCapsule': 'Déplacer la concentration vers « {text} ».',
+  'assistant.resultCapsuleCurrent': 'Concentration de la capsule mise à jour.',
+  'assistant.actionSetIntention':
+    'Définir l’objectif de concentration {period} sur {duration}.',
+  'assistant.actionClearIntention': 'Effacer l’objectif de concentration {period}.',
+  'assistant.resultIntentionUpdated': 'Objectif de concentration mis à jour.',
+  'assistant.resultIntentionCleared': 'Objectif de concentration effacé.',
+  'settings.assistantOnDevice': 'Sur l’appareil (hors ligne)',
+  'settings.assistantOnDeviceHint':
+    'Téléchargez un modèle une fois et exécutez-le entièrement hors ligne. Aucune clé API n’est utilisée pour la conversation sur l’appareil.',
+  'settings.assistantOnDeviceWeb':
+    'Les modèles sur l’appareil sont disponibles dans les versions Android.',
+  'settings.edgeTierLight': '4 Go de RAM · LÉGER',
+  'settings.edgeTierBalanced': '6 Go de RAM · ÉQUILIBRÉ',
+  'settings.edgeRam': '{ram} Go de RAM',
+  'settings.edgeContext': 'Contexte de {tokens}',
+  'settings.edgeDownload': 'Télécharger',
+  'settings.edgeCancel': 'Annuler',
+  'settings.edgeDelete': 'Supprimer',
+  'settings.edgeDeleteTitle': 'Supprimer {model} ?',
+  'settings.edgeDeleteBody':
+    'Cela libère {size}. Vous pourrez télécharger à nouveau le modèle plus tard.',
+  'settings.edgeUse': 'Utiliser',
+  'settings.edgeActive': 'ACTIF',
+  'settings.edgeDownloading': 'Téléchargement : {percent} %',
+  'settings.edgeVerifying': 'Vérification…',
+  'settings.edgeDownloadFailed': 'Impossible de télécharger le modèle.',
+  'settings.edgeStorageBody':
+    'Espace libre insuffisant. Libérez au moins {size} et réessayez.',
+  'settings.edgeChecksumFailed':
+    'Le téléchargement a échoué à la vérification d’intégrité et a été supprimé.',
+  'settings.edgeCellularTitle': 'Télécharger via les données mobiles ?',
+  'settings.edgeCellularBody':
+    'Ce modèle fait {size}. Le Wi-Fi est recommandé pour le premier téléchargement.',
+  'settings.edgeActiveDeleted':
+    'Le modèle actif sur l’appareil a été supprimé. Choisissez ou téléchargez un autre modèle.',
+  'settings.edgeNoteQwen08':
+    'Option la plus rapide ; idéale pour les appareils de 4 Go.',
+  'settings.edgeNoteLfm':
+    'Bonne compréhension des instructions sur les téléphones à faible RAM.',
+  'settings.edgeNoteQwen2':
+    'Meilleur équilibre entre précision des appels d’outils natifs et rapidité.',
+  'settings.edgeNoteGemma':
+    'Option la plus volumineuse. L’artefact Q4_K_M vérifié fait 3,11 Go, au-delà de l’objectif initial de 1,4–1,6 Go ; 8 Go de RAM sont recommandés.',
 };

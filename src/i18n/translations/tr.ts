@@ -1,8 +1,6 @@
 import type { TranslationEntry, TranslationKey } from '../types';
-import { en } from './en';
 
-export const tr: Partial<Record<TranslationKey, TranslationEntry>> = {
-  ...en,
+export const tr: Record<TranslationKey, TranslationEntry> = {
   'common.cancel': 'İptal',
   'common.save': 'Kaydet',
   'common.close': 'Kapat',
@@ -193,10 +191,10 @@ export const tr: Partial<Record<TranslationKey, TranslationEntry>> = {
   'taskForm.under': '{parent} altında',
   'taskForm.titlePlaceholder': 'Görev başlığı',
   'taskForm.descriptionPlaceholder': 'Açıklama (isteğe bağlı)',
-  'taskPicker.title': 'Bir görev kapsülü seç',
-  'taskPicker.none': 'Görev kapsülü yok (döngü kapsülleri serbest kalır)',
+  'taskPicker.title': 'Bu döngüyü bir göreve bağla',
+  'taskPicker.none': 'Bu döngüyü bir göreve bağlama',
   'taskPicker.closeA11y': 'Görev seçiciyi kapat',
-  'taskPicker.empty': 'Henüz kapsül yok. Önce bir göreve kapsül ekle.',
+  'taskPicker.empty': 'Henüz kapsülü olan görev yok. Önce Görevler sekmesinde bir göreve kapsül ekleyin.',
 
   'loopItem.currentFocusA11y': '{text}, geçerli odak',
   'loopItem.focusA11y': '{text} öğesine odaklan',
@@ -219,13 +217,13 @@ export const tr: Partial<Record<TranslationKey, TranslationEntry>> = {
   'loopStart.carryAllDone': 'Önceki döngüdeki her şey tamamlandı.',
   'loopStart.carryHint':
     'Tamamlanmamış bir öğeyi bu döngüye taşımak için dokun.',
-  'loopStart.taskCapsule': 'GÖREV KAPSÜLÜ (İSTEĞE BAĞLI)',
-  'loopStart.chooseTaskA11y': 'Bu döngü için bir görev kapsülü seç',
-  'loopStart.noTaskCapsule': 'Görev kapsülü yok (serbest döngü kapsülleri)',
+  'loopStart.taskCapsule': 'BİR GÖREVE BAĞLA (İSTEĞE BAĞLI)',
+  'loopStart.chooseTaskA11y': 'Bu döngüyü bir göreve bağla',
+  'loopStart.noTaskCapsule': 'Görev bağlı değil',
   'loopStart.taskCapsuleHint':
-    'Döngü kapsülleri bu görev kapsülü altında gruplanır.',
+    'Bu döngü bu göreve bağlanacak.',
   'loopStart.noTaskCapsuleHint':
-    'Görev kapsülü yok — yeni döngü kapsülleri serbest kalır ve Görevler bölümünde görünür.',
+    'Bağlı değil — döngü kapsülleri serbest kalır ve Görevler\'de görünür.',
   'loopStart.addSuggested': 'Önerilen devri ekle',
   'loopStart.previousRollForward': 'Önceki devri ekle: {text}',
   'loopStart.looseCapsules': 'SERBEST KAPSÜLLER',
@@ -767,4 +765,68 @@ export const tr: Partial<Record<TranslationKey, TranslationEntry>> = {
     'Bu sağlayıcı, beta olabilecek ve daha az özellik destekleyebilecek bir OpenAI uyumluluk katmanı kullanır. Araç çağrısı başarısız olursa başka bir sağlayıcı veya model deneyin.',
   'settings.assistantOpenCodeHint':
     'OpenCode ücretsiz sohbet modelleri yalnızca OpenCode içinde çalışır. API erişimi için ücretli bir model veya Go aboneliği kullanın.',
+
+  'common.italian': 'Italiano',
+  'common.french': 'Français',
+  'common.spanish': 'Español',
+  'common.portuguese': 'Português',
+  'common.persian': 'فارسی',
+  'common.german': 'Deutsch',
+  'timer.taskOverview': 'GÖREV ÖZETİ',
+  'settings.vibration': 'Titreşim',
+  'settings.vibrationBody': 'Bir döngü bittiğinde telefonun nasıl titreyeceğini seç.',
+  'settings.vibrationLong': 'Uzun',
+  'settings.vibrationShort': 'Kısa',
+  'settings.sound': 'Uyarı sesi',
+  'settings.soundBody':
+    'Döngü uyarıları için sesi seç. Test düğmesiyle hemen dinleyebilirsin.',
+  'settings.soundDefault': 'Varsayılan',
+  'settings.soundChime': 'Zil',
+  'settings.testAlert': 'Uyarıyı test et',
+  'notifications.testTitle': 'Hour Loop test uyarısı',
+  'notifications.testBody': 'Bunu görüp duyuyorsan döngü uyarıları çalışıyor.',
+  'assistant.privacyNoteOnDevice':
+    'Mesajlar bu cihazda kalır. Modelin veritabanına, dosyalara veya kabuğa doğrudan erişimi yoktur.',
+  'assistant.setupOnDeviceBody':
+    'Çevrimdışı asistanı kullanmak için Ayarlar’dan cihaz üzerinde bir model indir.',
+  'assistant.actionSwitchCapsule': 'Odağı “{text}” üzerine taşı.',
+  'assistant.resultCapsuleCurrent': 'Kapsül odağı güncellendi.',
+  'assistant.actionSetIntention': '{period} odak hedefini {duration} olarak ayarla.',
+  'assistant.actionClearIntention': '{period} odak hedefini temizle.',
+  'assistant.resultIntentionUpdated': 'Odak hedefi güncellendi.',
+  'assistant.resultIntentionCleared': 'Odak hedefi temizlendi.',
+  'settings.assistantOnDevice': 'Cihaz üzerinde (çevrimdışı)',
+  'settings.assistantOnDeviceHint':
+    'Bir modeli bir kez indirip tamamen çevrimdışı çalıştır. Cihaz üzerindeki sohbet için API anahtarı kullanılmaz.',
+  'settings.assistantOnDeviceWeb':
+    'Cihaz üzerindeki modeller Android sürümlerinde kullanılabilir.',
+  'settings.edgeTierLight': '4 GB RAM · HAFİF',
+  'settings.edgeTierBalanced': '6 GB RAM · DENGELİ',
+  'settings.edgeRam': '{ram} GB RAM',
+  'settings.edgeContext': '{tokens} bağlam',
+  'settings.edgeDownload': 'İndir',
+  'settings.edgeCancel': 'İptal',
+  'settings.edgeDelete': 'Sil',
+  'settings.edgeDeleteTitle': '{model} silinsin mi?',
+  'settings.edgeDeleteBody':
+    'Bu, {size} alan boşaltır. Modeli daha sonra yeniden indirebilirsin.',
+  'settings.edgeUse': 'Kullan',
+  'settings.edgeActive': 'ETKİN',
+  'settings.edgeDownloading': '%{percent} indiriliyor',
+  'settings.edgeVerifying': 'Doğrulanıyor…',
+  'settings.edgeDownloadFailed': 'Model indirilemedi.',
+  'settings.edgeStorageBody':
+    'Yeterli boş alan yok. En az {size} boşaltıp tekrar dene.',
+  'settings.edgeChecksumFailed':
+    'İndirme bütünlük doğrulamasından geçemedi ve kaldırıldı.',
+  'settings.edgeCellularTitle': 'Mobil veriyle indirilsin mi?',
+  'settings.edgeCellularBody': 'Bu model {size}. İlk indirme için Wi-Fi önerilir.',
+  'settings.edgeActiveDeleted':
+    'Etkin cihaz üzeri model silindi. Başka bir model seç veya indir.',
+  'settings.edgeNoteQwen08': 'En hızlı seçenek; 4 GB cihazlar için en uygunu.',
+  'settings.edgeNoteLfm': 'Düşük RAM’li telefonlarda talimatları iyi takip eder.',
+  'settings.edgeNoteQwen2':
+    'Yerleşik araç çağrısı doğruluğu ile hız arasında en iyi denge.',
+  'settings.edgeNoteGemma':
+    'En büyük seçenek. Doğrulanmış Q4_K_M dosyası 3,11 GB olup ilk 1,4–1,6 GB hedefinin üzerindedir; 8 GB RAM önerilir.',
 }

@@ -1,8 +1,6 @@
 import type { TranslationEntry, TranslationKey } from '../types';
-import { en } from './en';
 
-export const it: Partial<Record<TranslationKey, TranslationEntry>> = {
-  ...en,
+export const it: Record<TranslationKey, TranslationEntry> = {
   'common.cancel': 'Annulla',
   'common.save': 'Salva',
   'common.close': 'Chiudi',
@@ -207,10 +205,10 @@ export const it: Partial<Record<TranslationKey, TranslationEntry>> = {
   'taskForm.under': 'Sotto {parent}',
   'taskForm.titlePlaceholder': 'Titolo attività',
   'taskForm.descriptionPlaceholder': 'Descrizione (facoltativa)',
-  'taskPicker.title': 'Scegli una capsula attività',
-  'taskPicker.none': 'Nessuna capsula attività (le capsule del ciclo restano libere)',
+  'taskPicker.title': 'Collega questo ciclo a un\'attività',
+  'taskPicker.none': 'Non collegare questo ciclo a un\'attività',
   'taskPicker.closeA11y': 'Chiudi selettore attività',
-  'taskPicker.empty': "Nessuna capsula. Aggiungi prima una capsula a un'attività.",
+  'taskPicker.empty': 'Nessuna attività con capsule. Aggiungi prima una capsula sotto un\'attività nella scheda Attività.',
 
   'loopItem.currentFocusA11y': '{text}, focus attuale',
   'loopItem.focusA11y': 'Metti a fuoco {text}',
@@ -234,13 +232,13 @@ export const it: Partial<Record<TranslationKey, TranslationEntry>> = {
   'loopStart.carryAllDone': 'Tutto dal ciclo precedente è completato.',
   'loopStart.carryHint':
     'Tocca un elemento non completato per portarlo in questo ciclo.',
-  'loopStart.taskCapsule': 'CAPSULA ATTIVITÀ (FACOLTATIVA)',
-  'loopStart.chooseTaskA11y': 'Scegli una capsula attività per questo ciclo',
-  'loopStart.noTaskCapsule': 'Nessuna capsula attività (capsule del ciclo libere)',
+  'loopStart.taskCapsule': 'COLLEGA A UN\'ATTIVITÀ (FACOLTATIVO)',
+  'loopStart.chooseTaskA11y': 'Collega questo ciclo a un\'attività',
+  'loopStart.noTaskCapsule': 'Nessuna attività collegata',
   'loopStart.taskCapsuleHint':
-    'Le capsule del ciclo sono raggruppate sotto questa capsula attività.',
+    'Questo ciclo sarà collegato a questa attività.',
   'loopStart.noTaskCapsuleHint':
-    'Nessuna capsula attività: le nuove capsule del ciclo restano libere e compaiono in Attività.',
+    'Non collegato — le capsule del ciclo restano libere e compaiono in Attività.',
   'loopStart.addSuggested': 'Aggiungi il riporto suggerito',
   'loopStart.previousRollForward': 'Aggiungi il riporto precedente: {text}',
   'loopStart.looseCapsules': 'CAPSULE LIBERE',
@@ -782,4 +780,82 @@ export const it: Partial<Record<TranslationKey, TranslationEntry>> = {
     'Questo provider usa un livello di compatibilità OpenAI che potrebbe essere in beta e supportare meno funzionalità. Se la chiamata degli strumenti fallisce, prova un altro provider o modello.',
   'settings.assistantOpenCodeHint':
     "I modelli chat del piano gratuito di OpenCode funzionano solo all'interno di OpenCode. Per accedere via API usa un modello a pagamento o un abbonamento Go.",
+
+  'timer.taskOverview': 'PANORAMICA ATTIVITÀ',
+  'loopStart.needCapsule': 'Aggiungi almeno una capsula per avviare un ciclo.',
+  'loopStart.needCapsuleTitle': 'Aggiungi prima una capsula',
+  'loopStart.needCapsuleBody':
+    'Un ciclo richiede almeno una capsula. Aggiungi ciò su cui lavorerai, poi avvia il ciclo.',
+  'loopActive.currentHint':
+    'Questa è la capsula attuale. Tocca un’altra capsula per cambiare.',
+  'loopActive.allDoneTitle': 'Tutte le capsule sono completate',
+  'loopActive.allDoneBody':
+    'Aggiungi una nuova capsula qui sotto per continuare a concentrarti, oppure chiudi il ciclo.',
+  'loopActive.lastCapsuleTitle': 'Mantieni almeno una capsula',
+  'loopActive.lastCapsuleBody':
+    'Aggiungi prima un’altra capsula, poi potrai eliminare questa.',
+  'settings.vibration': 'Vibrazione',
+  'settings.vibrationBody': 'Scegli come vibra il telefono al termine di un ciclo.',
+  'settings.vibrationLong': 'Lunga',
+  'settings.vibrationShort': 'Breve',
+  'settings.sound': 'Suono di avviso',
+  'settings.soundBody':
+    'Scegli il suono per gli avvisi dei cicli. Il pulsante di prova ti permette di ascoltarlo subito.',
+  'settings.soundDefault': 'Predefinito',
+  'settings.soundChime': 'Campanello',
+  'settings.testAlert': 'Prova avviso',
+  'notifications.testTitle': 'Avviso di prova Hour Loop',
+  'notifications.testBody':
+    'Se vedi e senti questo avviso, le notifiche dei cicli funzionano.',
+  'errors.loopNeedsCapsule': 'Un ciclo richiede almeno una capsula.',
+  'errors.lastLoopCapsule':
+    'Un ciclo richiede almeno una capsula. Aggiungi una nuova capsula prima di eliminare questa.',
+  'errors.missingCurrentCapsule':
+    'Scegli una capsula attuale finché restano capsule non completate.',
+  'assistant.privacyNoteOnDevice':
+    'I messaggi restano su questo dispositivo. Il modello non ha accesso diretto al database, ai file o alla shell.',
+  'assistant.setupOnDeviceBody':
+    'Scarica un modello sul dispositivo nelle Impostazioni per usare l’assistente offline.',
+  'assistant.actionSwitchCapsule': 'Sposta il focus su «{text}».',
+  'assistant.resultCapsuleCurrent': 'Focus della capsula aggiornato.',
+  'assistant.actionSetIntention':
+    'Imposta l’obiettivo di focus {period} su {duration}.',
+  'assistant.actionClearIntention': 'Cancella l’obiettivo di focus {period}.',
+  'assistant.resultIntentionUpdated': 'Obiettivo di focus aggiornato.',
+  'assistant.resultIntentionCleared': 'Obiettivo di focus cancellato.',
+  'settings.assistantOnDevice': 'Sul dispositivo (offline)',
+  'settings.assistantOnDeviceHint':
+    'Scarica un modello una volta ed eseguilo completamente offline. Per la chat sul dispositivo non viene usata alcuna chiave API.',
+  'settings.assistantOnDeviceWeb':
+    'I modelli sul dispositivo sono disponibili nelle build Android.',
+  'settings.edgeTierLight': '4 GB di RAM · LEGGERO',
+  'settings.edgeTierBalanced': '6 GB di RAM · BILANCIATO',
+  'settings.edgeRam': '{ram} GB di RAM',
+  'settings.edgeContext': 'Contesto {tokens}',
+  'settings.edgeDownload': 'Scarica',
+  'settings.edgeCancel': 'Annulla',
+  'settings.edgeDelete': 'Elimina',
+  'settings.edgeDeleteTitle': 'Eliminare {model}?',
+  'settings.edgeDeleteBody':
+    'Libera {size}. Potrai scaricare di nuovo il modello più tardi.',
+  'settings.edgeUse': 'Usa',
+  'settings.edgeActive': 'ATTIVO',
+  'settings.edgeDownloading': 'Download: {percent}%',
+  'settings.edgeVerifying': 'Verifica…',
+  'settings.edgeDownloadFailed': 'Impossibile scaricare il modello.',
+  'settings.edgeStorageBody':
+    'Spazio libero insufficiente. Libera almeno {size} e riprova.',
+  'settings.edgeChecksumFailed':
+    'Il download non ha superato la verifica di integrità ed è stato rimosso.',
+  'settings.edgeCellularTitle': 'Scaricare tramite dati mobili?',
+  'settings.edgeCellularBody':
+    'Questo modello è {size}. Per il primo download è consigliato il Wi-Fi.',
+  'settings.edgeActiveDeleted':
+    'Il modello attivo sul dispositivo è stato eliminato. Scegli o scarica un altro modello.',
+  'settings.edgeNoteQwen08': 'Opzione più veloce; ideale per dispositivi con 4 GB.',
+  'settings.edgeNoteLfm': 'Segue bene le istruzioni sui telefoni con poca RAM.',
+  'settings.edgeNoteQwen2':
+    'Miglior equilibrio tra precisione delle chiamate agli strumenti e velocità.',
+  'settings.edgeNoteGemma':
+    'Opzione più grande. L’artefatto Q4_K_M verificato è di 3,11 GB, sopra l’obiettivo originale di 1,4–1,6 GB; sono consigliati 8 GB di RAM.',
 };

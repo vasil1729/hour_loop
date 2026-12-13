@@ -1,8 +1,6 @@
 import type { TranslationEntry, TranslationKey } from '../types';
-import { en } from './en';
 
-export const fa: Partial<Record<TranslationKey, TranslationEntry>> = {
-  ...en,
+export const fa: Record<TranslationKey, TranslationEntry> = {
   'common.cancel': 'لغو',
   'common.save': 'ذخیره',
   'common.close': 'بستن',
@@ -206,10 +204,10 @@ export const fa: Partial<Record<TranslationKey, TranslationEntry>> = {
   'taskForm.under': 'زیر {parent}',
   'taskForm.titlePlaceholder': 'عنوان کار',
   'taskForm.descriptionPlaceholder': 'توضیحات (اختیاری)',
-  'taskPicker.title': 'یک کپسول کار انتخاب کنید',
-  'taskPicker.none': 'بدون کپسول کار (کپسول‌های حلقه آزاد می‌مانند)',
+  'taskPicker.title': 'این حلقه را به یک کار پیوند دهید',
+  'taskPicker.none': 'این حلقه را به کاری پیوند ندهید',
   'taskPicker.closeA11y': 'بستن انتخاب‌گر کار',
-  'taskPicker.empty': 'هنوز کپسولی نیست. ابتدا یک کپسول به یک کار اضافه کنید.',
+  'taskPicker.empty': 'هنوز کاری با کپسول وجود ندارد. ابتدا در تب کارها یک کپسول زیر یک کار اضافه کنید.',
 
   'loopItem.currentFocusA11y': '{text}، تمرکز فعلی',
   'loopItem.focusA11y': 'تمرکز روی {text}',
@@ -233,13 +231,13 @@ export const fa: Partial<Record<TranslationKey, TranslationEntry>> = {
   'loopStart.carryAllDone': 'همه موارد حلقه قبلی انجام شده‌اند.',
   'loopStart.carryHint':
     'برای آوردن یک مورد ناتمام به این حلقه، روی آن ضربه بزنید.',
-  'loopStart.taskCapsule': 'کپسول کار (اختیاری)',
-  'loopStart.chooseTaskA11y': 'انتخاب کپسول کار برای این حلقه',
-  'loopStart.noTaskCapsule': 'بدون کپسول کار (کپسول‌های حلقه آزاد)',
+  'loopStart.taskCapsule': 'پیوند به یک کار (اختیاری)',
+  'loopStart.chooseTaskA11y': 'این حلقه را به یک کار پیوند دهید',
+  'loopStart.noTaskCapsule': 'هیچ کاری پیوند نشده است',
   'loopStart.taskCapsuleHint':
-    'کپسول‌های حلقه زیر این کپسول کار گروه‌بندی می‌شوند.',
+    'این حلقه به این کار پیوند داده می‌شود.',
   'loopStart.noTaskCapsuleHint':
-    'بدون کپسول کار — کپسول‌های جدید حلقه آزاد می‌مانند و در کارها نمایش داده می‌شوند.',
+    'پیوند نشده — کپسول‌های حلقه آزاد می‌مانند و در کارها ظاهر می‌شوند.',
   'loopStart.addSuggested': 'افزودن ادامه پیشنهادی',
   'loopStart.previousRollForward': 'افزودن ادامه قبلی: {text}',
   'loopStart.looseCapsules': 'کپسول‌های آزاد',
@@ -773,4 +771,78 @@ export const fa: Partial<Record<TranslationKey, TranslationEntry>> = {
     'این سرویس‌دهنده از لایه سازگاری OpenAI استفاده می‌کند که ممکن است بتا باشد و ویژگی‌های کمتری را پشتیبانی کند. اگر فراخوانی ابزار ناموفق بود، سرویس‌دهنده یا مدل دیگری را امتحان کنید.',
   'settings.assistantOpenCodeHint':
     'مدل‌های گفتگوی رایگان OpenCode فقط داخل OpenCode کار می‌کنند. برای دسترسی API از یک مدل پولی یا اشتراک Go استفاده کنید.',
+
+  'timer.taskOverview': 'نمای کلی کارها',
+  'loopStart.needCapsule': 'برای شروع یک حلقه، حداقل یک کپسول اضافه کنید.',
+  'loopStart.needCapsuleTitle': 'ابتدا یک کپسول اضافه کنید',
+  'loopStart.needCapsuleBody':
+    'یک حلقه به حداقل یک کپسول نیاز دارد. آنچه می‌خواهید روی آن کار کنید اضافه کنید، سپس حلقه را شروع کنید.',
+  'loopActive.currentHint':
+    'این کپسول فعلی شماست. برای تغییر، روی کپسول دیگری ضربه بزنید.',
+  'loopActive.allDoneTitle': 'همه کپسول‌ها انجام شده‌اند',
+  'loopActive.allDoneBody':
+    'برای ادامه تمرکز، در پایین کپسول جدیدی اضافه کنید یا حلقه را ببندید.',
+  'loopActive.lastCapsuleTitle': 'حداقل یک کپسول را نگه دارید',
+  'loopActive.lastCapsuleBody':
+    'ابتدا کپسول دیگری اضافه کنید، سپس می‌توانید این یکی را حذف کنید.',
+  'settings.vibration': 'لرزش',
+  'settings.vibrationBody': 'انتخاب کنید که تلفن هنگام پایان حلقه چگونه بلرزد.',
+  'settings.vibrationLong': 'طولانی',
+  'settings.vibrationShort': 'کوتاه',
+  'settings.sound': 'صدای هشدار',
+  'settings.soundBody':
+    'صدای هشدارهای حلقه را انتخاب کنید. دکمه آزمایش به شما امکان می‌دهد همین حالا آن را بشنوید.',
+  'settings.soundDefault': 'پیش‌فرض',
+  'settings.soundChime': 'زنگ',
+  'settings.testAlert': 'آزمایش هشدار',
+  'notifications.testTitle': 'هشدار آزمایشی Hour Loop',
+  'notifications.testBody':
+    'اگر این را می‌بینید و می‌شنوید، هشدارهای حلقه کار می‌کنند.',
+  'errors.loopNeedsCapsule': 'یک حلقه به حداقل یک کپسول نیاز دارد.',
+  'errors.lastLoopCapsule':
+    'یک حلقه به حداقل یک کپسول نیاز دارد. قبل از حذف این یکی، کپسول جدیدی اضافه کنید.',
+  'errors.missingCurrentCapsule':
+    'تا زمانی که کپسول‌های ناتمام باقی مانده‌اند، یک کپسول فعلی انتخاب کنید.',
+  'assistant.privacyNoteOnDevice':
+    'پیام‌ها روی این دستگاه می‌مانند. مدل دسترسی مستقیم به پایگاه داده، فایل‌ها یا شل ندارد.',
+  'assistant.setupOnDeviceBody':
+    'برای استفاده از دستیار آفلاین، در تنظیمات یک مدل روی دستگاه دانلود کنید.',
+  'assistant.actionSwitchCapsule': 'انتقال تمرکز به «{text}».',
+  'assistant.resultCapsuleCurrent': 'تمرکز کپسول به‌روزرسانی شد.',
+  'assistant.actionSetIntention': 'هدف تمرکز {period} را روی {duration} تنظیم کنید.',
+  'assistant.actionClearIntention': 'هدف تمرکز {period} را پاک کنید.',
+  'assistant.resultIntentionUpdated': 'هدف تمرکز به‌روزرسانی شد.',
+  'assistant.resultIntentionCleared': 'هدف تمرکز پاک شد.',
+  'settings.assistantOnDevice': 'روی دستگاه (آفلاین)',
+  'settings.assistantOnDeviceHint':
+    'یک مدل را یک بار دانلود کنید و کاملاً آفلاین اجرا کنید. برای گفتگوی روی دستگاه از کلید API استفاده نمی‌شود.',
+  'settings.assistantOnDeviceWeb': 'مدل‌های روی دستگاه در نسخه‌های Android موجود است.',
+  'settings.edgeTierLight': '۴ گیگابایت رم · سبک',
+  'settings.edgeTierBalanced': '۶ گیگابایت رم · متعادل',
+  'settings.edgeRam': '{ram} گیگابایت رم',
+  'settings.edgeContext': 'زمینه {tokens}',
+  'settings.edgeDownload': 'دانلود',
+  'settings.edgeCancel': 'لغو',
+  'settings.edgeDelete': 'حذف',
+  'settings.edgeDeleteTitle': 'حذف {model}؟',
+  'settings.edgeDeleteBody':
+    'این کار {size} را آزاد می‌کند. می‌توانید بعداً مدل را دوباره دانلود کنید.',
+  'settings.edgeUse': 'استفاده',
+  'settings.edgeActive': 'فعال',
+  'settings.edgeDownloading': 'در حال دانلود {percent}%',
+  'settings.edgeVerifying': 'در حال بررسی…',
+  'settings.edgeDownloadFailed': 'دانلود مدل ممکن نشد.',
+  'settings.edgeStorageBody':
+    'فضای آزاد کافی نیست. حداقل {size} آزاد کنید و دوباره تلاش کنید.',
+  'settings.edgeChecksumFailed': 'دانلود در بررسی یکپارچگی ناموفق بود و حذف شد.',
+  'settings.edgeCellularTitle': 'دانلود با داده همراه؟',
+  'settings.edgeCellularBody':
+    'حجم این مدل {size} است. برای دانلود اولیه Wi-Fi توصیه می‌شود.',
+  'settings.edgeActiveDeleted':
+    'مدل فعال روی دستگاه حذف شد. مدل دیگری انتخاب یا دانلود کنید.',
+  'settings.edgeNoteQwen08': 'سریع‌ترین گزینه؛ مناسب‌ترین برای دستگاه‌های ۴ گیگابایتی.',
+  'settings.edgeNoteLfm': 'پیروی خوب از دستورها در گوشی‌های کم‌حافظه.',
+  'settings.edgeNoteQwen2': 'بهترین توازن بین دقت فراخوانی ابزار بومی و سرعت.',
+  'settings.edgeNoteGemma':
+    'بزرگ‌ترین گزینه. فایل Q4_K_M تأییدشده ۳٫۱۱ گیگابایت است، بیش از هدف اولیه ۱٫۴–۱٫۶ گیگابایت؛ ۸ گیگابایت رم توصیه می‌شود.',
 };

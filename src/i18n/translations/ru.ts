@@ -1,6 +1,6 @@
 import type { TranslationEntry, TranslationKey } from '../types';
 
-export const ru: Partial<Record<TranslationKey, TranslationEntry>> = {
+export const ru: Record<TranslationKey, TranslationEntry> = {
   'common.cancel': 'Отмена',
   'common.save': 'Сохранить',
   'common.close': 'Закрыть',
@@ -209,11 +209,11 @@ export const ru: Partial<Record<TranslationKey, TranslationEntry>> = {
   'taskForm.under': 'В задаче {parent}',
   'taskForm.titlePlaceholder': 'Название задачи',
   'taskForm.descriptionPlaceholder': 'Описание (необязательно)',
-  'taskPicker.title': 'Выберите капсулу задачи',
+  'taskPicker.title': 'Привязать цикл к задаче',
   'taskPicker.none':
-    'Без капсулы задачи (капсулы цикла останутся свободными)',
+    'Не привязывать цикл к задаче',
   'taskPicker.closeA11y': 'Закрыть выбор задачи',
-  'taskPicker.empty': 'Капсул пока нет. Сначала добавьте капсулу к задаче.',
+  'taskPicker.empty': 'Пока нет задач с капсулами. Добавьте капсулу внутри задачи во вкладке «Задачи».',
 
   'loopItem.currentFocusA11y': '{text}, текущий фокус',
   'loopItem.focusA11y': 'Сфокусироваться на «{text}»',
@@ -237,14 +237,14 @@ export const ru: Partial<Record<TranslationKey, TranslationEntry>> = {
   'loopStart.carryAllDone': 'Всё из предыдущего цикла выполнено.',
   'loopStart.carryHint':
     'Нажмите на незавершённый пункт, чтобы перенести его в этот цикл.',
-  'loopStart.taskCapsule': 'КАПСУЛА ЗАДАЧИ (НЕОБЯЗАТЕЛЬНО)',
-  'loopStart.chooseTaskA11y': 'Выбрать капсулу задачи для этого цикла',
+  'loopStart.taskCapsule': 'ПРИВЯЗКА К ЗАДАЧЕ (НЕОБЯЗАТЕЛЬНО)',
+  'loopStart.chooseTaskA11y': 'Привязать этот цикл к задаче',
   'loopStart.noTaskCapsule':
-    'Без капсулы задачи (свободные капсулы цикла)',
+    'Задача не привязана',
   'loopStart.taskCapsuleHint':
-    'Капсулы цикла группируются под этой капсулой задачи.',
+    'Этот цикл будет привязан к этой задаче.',
   'loopStart.noTaskCapsuleHint':
-    'Без капсулы задачи — новые капсулы цикла останутся свободными и появятся в «Задачах».',
+    'Без привязки — капсулы цикла останутся свободными и появятся в «Задачах».',
   'loopStart.addSuggested': 'Добавить предложенный перенос',
   'loopStart.previousRollForward': 'Добавить прошлый перенос: {text}',
   'loopStart.looseCapsules': 'СВОБОДНЫЕ КАПСУЛЫ',
@@ -866,4 +866,19 @@ export const ru: Partial<Record<TranslationKey, TranslationEntry>> = {
     'Лучший баланс точности вызова инструментов и скорости.',
   'settings.edgeNoteGemma':
     'Самый крупный вариант. Проверенный файл Q4_K_M занимает 3,11 ГБ, больше исходной цели 1,4–1,6 ГБ; рекомендуется 8 ГБ ОЗУ.',
+
+  'timer.taskOverview': 'ОБЗОР ЗАДАЧ',
+  'settings.vibration': 'Вибрация',
+  'settings.vibrationBody': 'Выберите, как телефон вибрирует при завершении цикла.',
+  'settings.vibrationLong': 'Долгая',
+  'settings.vibrationShort': 'Короткая',
+  'settings.sound': 'Звук уведомления',
+  'settings.soundBody':
+    'Выберите звук уведомлений о завершении цикла. Кнопка проверки позволяет прослушать его сейчас.',
+  'settings.soundDefault': 'По умолчанию',
+  'settings.soundChime': 'Перезвон',
+  'settings.testAlert': 'Проверить уведомление',
+  'notifications.testTitle': 'Тестовое уведомление Hour Loop',
+  'notifications.testBody':
+    'Если вы видите и слышите это уведомление, оповещения о циклах работают.',
 };

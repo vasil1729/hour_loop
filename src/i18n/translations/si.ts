@@ -1,8 +1,6 @@
 import type { TranslationEntry, TranslationKey } from '../types';
-import { en } from './en';
 
-export const si: Partial<Record<TranslationKey, TranslationEntry>> = {
-  ...en,
+export const si: Record<TranslationKey, TranslationEntry> = {
   'common.cancel': 'අවලංගු කරන්න',
   'common.save': 'සුරකින්න',
   'common.close': 'වසන්න',
@@ -699,4 +697,62 @@ export const si: Partial<Record<TranslationKey, TranslationEntry>> = {
   'settings.assistantCustomHint': 'HTTPS OpenAI-අනුකූල endpoint එකක් භාවිත කරන්න. එම ලේබලය භාවිත කරන නිසාම අනුකූලතාව සහතික නොවේ.',
   'settings.assistantCompatibilityNote': 'මෙම සැපයුම්කරු OpenAI අනුකූලතා ස්තරයක් භාවිත කරන අතර එය beta විය හැකි අතර අඩු විශේෂාංග සහාය දක්වයි. tool calling අසාර්ථක නම් වෙනත් සැපයුම්කරුවෙකු හෝ ආකෘතියක් උත්සාහ කරන්න.',
   'settings.assistantOpenCodeHint': 'OpenCode නොමිලේ chat ආකෘති ක්‍රියා කරන්නේ OpenCode තුළ පමණි. API ප්‍රවේශයට ගෙවන ආකෘතියක් හෝ Go දායකත්වයක් භාවිත කරන්න.',
+
+  'timer.taskOverview': 'කාර්ය දළ විශ්ලේෂණය',
+  'settings.vibration': 'කම්පනය',
+  'settings.vibrationBody': 'ලූපයක් අවසන් වූ විට දුරකථනය කම්පනය වන ආකාරය තෝරන්න.',
+  'settings.vibrationLong': 'දිගු',
+  'settings.vibrationShort': 'කෙටි',
+  'settings.sound': 'ඇඟවීම් ශබ්දය',
+  'settings.soundBody':
+    'ලූප ඇඟවීම් සඳහා ශබ්දය තෝරන්න. පරීක්ෂණ බොත්තමෙන් එය දැන්ම පරීක්ෂා කළ හැක.',
+  'settings.soundDefault': 'පෙරනිමි',
+  'settings.soundChime': 'සීනුව',
+  'settings.testAlert': 'ඇඟවීම පරීක්ෂා කරන්න',
+  'notifications.testTitle': 'Hour Loop පරීක්ෂණ ඇඟවීම',
+  'notifications.testBody':
+    'ඔබට මෙය දැකීමට හා ඇසීමට හැකි නම්, ලූප ඇඟවීම් ක්‍රියා කරයි.',
+  'assistant.privacyNoteOnDevice':
+    'පණිවිඩ මෙම උපාංගයේම රැඳේ. ආකෘතියට දත්ත ගබඩාව, ගොනු හෝ shell වෙත සෘජු ප්‍රවේශයක් නොමැත.',
+  'assistant.setupOnDeviceBody':
+    'නොබැඳි සහායකයා භාවිත කිරීමට සැකසීම් තුළ උපාංගයේ ආකෘතියක් බාගන්න.',
+  'assistant.actionSwitchCapsule': 'අවධානය “{text}” වෙත ගෙනයන්න.',
+  'assistant.resultCapsuleCurrent': 'කැප්සියුල අවධානය යාවත්කාලීන කරන ලදී.',
+  'assistant.actionSetIntention': '{period} අවධාන ඉලක්කය {duration} ලෙස සකසන්න.',
+  'assistant.actionClearIntention': '{period} අවධාන ඉලක්කය හිස් කරන්න.',
+  'assistant.resultIntentionUpdated': 'අවධාන ඉලක්කය යාවත්කාලීන කරන ලදී.',
+  'assistant.resultIntentionCleared': 'අවධාන ඉලක්කය හිස් කරන ලදී.',
+  'settings.assistantOnDevice': 'උපාංගයේ (නොබැඳි)',
+  'settings.assistantOnDeviceHint':
+    'ආකෘතියක් එක් වරක් බාගෙන සම්පූර්ණයෙන් නොබැඳිව ධාවනය කරන්න. උපාංගයේ කතාබස් සඳහා API යතුරක් භාවිත නොවේ.',
+  'settings.assistantOnDeviceWeb': 'උපාංගයේ ආකෘති Android ගොඩනැගීම්වල ඇත.',
+  'settings.edgeTierLight': '4 GB RAM · සැහැල්ලු',
+  'settings.edgeTierBalanced': '6 GB RAM · සමතුලිත',
+  'settings.edgeRam': '{ram} GB RAM',
+  'settings.edgeContext': '{tokens} සන්දර්භය',
+  'settings.edgeDownload': 'බාගන්න',
+  'settings.edgeCancel': 'අවලංගු කරන්න',
+  'settings.edgeDelete': 'මකන්න',
+  'settings.edgeDeleteTitle': '{model} මකන්නද?',
+  'settings.edgeDeleteBody': 'මෙය {size} නිදහස් කරයි. පසුව ආකෘතිය නැවත බාගත හැක.',
+  'settings.edgeUse': 'භාවිත කරන්න',
+  'settings.edgeActive': 'සක්‍රීය',
+  'settings.edgeDownloading': '{percent}% බාගමින්',
+  'settings.edgeVerifying': 'සත්‍යාපනය කරමින්…',
+  'settings.edgeDownloadFailed': 'ආකෘතිය බාගත කළ නොහැකි විය.',
+  'settings.edgeStorageBody':
+    'ප්‍රමාණවත් නිදහස් ඉඩ නැත. අවම වශයෙන් {size} නිදහස් කර නැවත උත්සාහ කරන්න.',
+  'settings.edgeChecksumFailed':
+    'බාගැනීම අඛණ්ඩතා සත්‍යාපනයට අසමත් වූ අතර ඉවත් කරන ලදී.',
+  'settings.edgeCellularTitle': 'ජංගම දත්තවලින් බාගන්නද?',
+  'settings.edgeCellularBody':
+    'මෙම ආකෘතිය {size} වේ. පළමු බාගැනීම සඳහා Wi-Fi නිර්දේශ කෙරේ.',
+  'settings.edgeActiveDeleted':
+    'සක්‍රීය උපාංග ආකෘතිය මකා ඇත. වෙනත් ආකෘතියක් තෝරන්න හෝ බාගන්න.',
+  'settings.edgeNoteQwen08': 'වේගවත්ම විකල්පය; 4 GB උපාංග සඳහා වඩාත් සුදුසුය.',
+  'settings.edgeNoteLfm': 'අඩු RAM දුරකථනවල උපදෙස් හොඳින් අනුගමනය කරයි.',
+  'settings.edgeNoteQwen2':
+    'දේශීය මෙවලම් ඇමතුම් නිරවද්‍යතාවයේ හා වේගයේ හොඳම සමතුලිතතාවය.',
+  'settings.edgeNoteGemma':
+    'විශාලතම විකල්පය. සත්‍යාපිත Q4_K_M ගොනුව 3.11 GB වන අතර, මුල් 1.4–1.6 GB ඉලක්කයට වඩා වැඩිය; 8 GB RAM නිර්දේශ කෙරේ.',
 } as const;
