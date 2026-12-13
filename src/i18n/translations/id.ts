@@ -205,11 +205,11 @@ export const id: Record<TranslationKey, TranslationEntry> = {
   'taskForm.under': 'Di bawah {parent}',
   'taskForm.titlePlaceholder': 'Judul tugas',
   'taskForm.descriptionPlaceholder': 'Deskripsi (opsional)',
-  'taskPicker.title': 'Pilih kapsul tugas',
-  'taskPicker.none': 'Tanpa kapsul tugas (kapsul loop tetap lepas)',
+  'taskPicker.title': 'Hubungkan loop ini ke tugas',
+  'taskPicker.none': 'Jangan hubungkan loop ini ke tugas',
   'taskPicker.closeA11y': 'Tutup pemilih tugas',
   'taskPicker.empty':
-    'Belum ada kapsul. Tambahkan kapsul ke tugas terlebih dahulu.',
+    'Belum ada tugas dengan kapsul. Tambahkan kapsul di bawah tugas pada tab Tugas.',
 
   'loopItem.currentFocusA11y': '{text}, fokus saat ini',
   'loopItem.focusA11y': 'Fokus pada {text}',
@@ -233,13 +233,12 @@ export const id: Record<TranslationKey, TranslationEntry> = {
   'loopStart.carryAllDone': 'Semua dari loop sebelumnya sudah selesai.',
   'loopStart.carryHint':
     'Ketuk item yang belum selesai untuk membawanya ke loop ini.',
-  'loopStart.taskCapsule': 'KAPSUL TUGAS (OPSIONAL)',
-  'loopStart.chooseTaskA11y': 'Pilih kapsul tugas untuk loop ini',
-  'loopStart.noTaskCapsule': 'Tanpa kapsul tugas (kapsul loop lepas)',
-  'loopStart.taskCapsuleHint':
-    'Kapsul loop akan dikelompokkan di bawah kapsul tugas ini.',
+  'loopStart.taskCapsule': 'HUBUNGKAN KE TUGAS (OPSIONAL)',
+  'loopStart.chooseTaskA11y': 'Hubungkan loop ini ke tugas',
+  'loopStart.noTaskCapsule': 'Tidak ada tugas yang terhubung',
+  'loopStart.taskCapsuleHint': 'Loop ini akan dihubungkan ke tugas ini.',
   'loopStart.noTaskCapsuleHint':
-    'Tanpa kapsul tugas — kapsul loop baru tetap lepas dan muncul di Tugas.',
+    'Tidak terhubung — kapsul loop tetap lepas dan muncul di Tugas.',
   'loopStart.addSuggested': 'Tambah usulan lanjutan',
   'loopStart.previousRollForward': 'Tambah lanjutan sebelumnya: {text}',
   'loopStart.looseCapsules': 'KAPSUL LEPAS',
