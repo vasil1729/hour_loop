@@ -205,10 +205,10 @@ export const de: Record<TranslationKey, TranslationEntry> = {
   'taskForm.under': 'Unter {parent}',
   'taskForm.titlePlaceholder': 'Titel der Aufgabe',
   'taskForm.descriptionPlaceholder': 'Beschreibung (optional)',
-  'taskPicker.title': 'Aufgaben-Kapsel auswählen',
-  'taskPicker.none': 'Keine Aufgaben-Kapsel (Loop-Kapseln bleiben lose)',
+  'taskPicker.title': 'Diesen Loop mit einer Aufgabe verknüpfen',
+  'taskPicker.none': 'Diesen Loop nicht mit einer Aufgabe verknüpfen',
   'taskPicker.closeA11y': 'Aufgabenauswahl schließen',
-  'taskPicker.empty': 'Noch keine Kapseln. Füge zuerst einer Aufgabe eine Kapsel hinzu.',
+  'taskPicker.empty': 'Noch keine Aufgaben mit Kapseln. Füge zuerst in „Aufgaben“ eine Kapsel unter einer Aufgabe hinzu.',
 
   'loopItem.currentFocusA11y': '{text}, aktueller Fokus',
   'loopItem.focusA11y': 'Fokus auf {text}',
@@ -232,13 +232,13 @@ export const de: Record<TranslationKey, TranslationEntry> = {
   'loopStart.carryAllDone': 'Alles aus dem vorherigen Loop ist erledigt.',
   'loopStart.carryHint':
     'Tippe auf einen offenen Punkt, um ihn in diesen Loop zu übernehmen.',
-  'loopStart.taskCapsule': 'AUFGABEN-KAPSEL (OPTIONAL)',
-  'loopStart.chooseTaskA11y': 'Aufgaben-Kapsel für diesen Loop auswählen',
-  'loopStart.noTaskCapsule': 'Keine Aufgaben-Kapsel (lose Loop-Kapseln)',
+  'loopStart.taskCapsule': 'MIT EINER AUFGABE VERKNÜPFEN (OPTIONAL)',
+  'loopStart.chooseTaskA11y': 'Diesen Loop mit einer Aufgabe verknüpfen',
+  'loopStart.noTaskCapsule': 'Keine Aufgabe verknüpft',
   'loopStart.taskCapsuleHint':
-    'Loop-Kapseln werden unter dieser Aufgaben-Kapsel gruppiert.',
+    'Dieser Loop wird mit dieser Aufgabe verknüpft.',
   'loopStart.noTaskCapsuleHint':
-    'Keine Aufgaben-Kapsel – neue Loop-Kapseln bleiben lose und erscheinen unter Aufgaben.',
+    'Nicht verknüpft — Loop-Kapseln bleiben lose und erscheinen in „Aufgaben“.',
   'loopStart.addSuggested': 'Vorgeschlagenen Übertrag hinzufügen',
   'loopStart.previousRollForward': 'Vorherigen Übertrag hinzufügen: {text}',
   'loopStart.looseCapsules': 'LOSE KAPSELN',

@@ -177,11 +177,20 @@ export default function StartLoopScreen() {
     ]);
   };
 
-  const addTypedCapsule = () => {
+  const takeTypedCapsule = (): DraftCapsule[] => {
     const trimmed = newCapsuleText.trim();
-    if (!trimmed) return;
-    appendCapsule(trimmed);
+    if (!trimmed) return capsuleItems;
+    const next = [
+      ...capsuleItems,
+      { key: createId(), text: trimmed, carriedFromItemId: null },
+    ];
+    setCapsuleItems(next);
     setNewCapsuleText('');
+    return next;
+  };
+
+  const addTypedCapsule = () => {
+    takeTypedCapsule();
   };
 
   const removeCapsule = (key: string) => {
@@ -218,7 +227,8 @@ export default function StartLoopScreen() {
   };
 
   const handleStart = async () => {
-    if (capsuleItems.length === 0) {
+    const items = takeTypedCapsule();
+    if (items.length === 0) {
       setCapsulePromptVisible(true);
       return;
     }
@@ -228,7 +238,7 @@ export default function StartLoopScreen() {
       const loop = await loopService.startLoop(db, {
         taskId: selectedTaskId,
         targetDurationSeconds: durationSeconds,
-        items: capsuleItems.map((item) => ({
+        items: items.map((item) => ({
           text: item.text,
           carriedFromItemId: item.carriedFromItemId,
         })),
@@ -368,7 +378,10 @@ export default function StartLoopScreen() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('loopStart.chooseTaskA11y')}
-          onPress={() => setTaskPickerVisible(true)}
+          onPress={() => {
+            takeTypedCapsule();
+            setTaskPickerVisible(true);
+          }}
           style={[
             styles.taskSelector,
             { backgroundColor: colors.surface, borderColor: colors.border },

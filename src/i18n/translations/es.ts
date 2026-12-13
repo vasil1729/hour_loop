@@ -206,10 +206,10 @@ export const es: Record<TranslationKey, TranslationEntry> = {
   'taskForm.under': 'Bajo {parent}',
   'taskForm.titlePlaceholder': 'Título de la tarea',
   'taskForm.descriptionPlaceholder': 'Descripción (opcional)',
-  'taskPicker.title': 'Elige una cápsula de tarea',
-  'taskPicker.none': 'Sin cápsula de tarea (las cápsulas del ciclo quedan sueltas)',
+  'taskPicker.title': 'Vincular este ciclo a una tarea',
+  'taskPicker.none': 'No vincular este ciclo a una tarea',
   'taskPicker.closeA11y': 'Cerrar selector de tareas',
-  'taskPicker.empty': 'Aún no hay cápsulas. Añade una cápsula a una tarea primero.',
+  'taskPicker.empty': 'Aún no hay tareas con cápsulas. Añade una cápsula dentro de una tarea en la pestaña Tareas.',
 
   'loopItem.currentFocusA11y': '{text}, foco actual',
   'loopItem.focusA11y': 'Enfocar {text}',
@@ -233,13 +233,13 @@ export const es: Record<TranslationKey, TranslationEntry> = {
   'loopStart.carryAllDone': 'Todo lo del ciclo anterior está completado.',
   'loopStart.carryHint':
     'Toca un elemento sin completar para traerlo a este ciclo.',
-  'loopStart.taskCapsule': 'CÁPSULA DE TAREA (OPCIONAL)',
-  'loopStart.chooseTaskA11y': 'Elegir una cápsula de tarea para este ciclo',
-  'loopStart.noTaskCapsule': 'Sin cápsula de tarea (cápsulas de ciclo sueltas)',
+  'loopStart.taskCapsule': 'VINCULAR A UNA TAREA (OPCIONAL)',
+  'loopStart.chooseTaskA11y': 'Vincular este ciclo a una tarea',
+  'loopStart.noTaskCapsule': 'Sin tarea vinculada',
   'loopStart.taskCapsuleHint':
-    'Las cápsulas del ciclo se agrupan bajo esta cápsula de tarea.',
+    'Este ciclo se vinculará a esta tarea.',
   'loopStart.noTaskCapsuleHint':
-    'Sin cápsula de tarea: las nuevas cápsulas del ciclo quedan sueltas y aparecen en Tareas.',
+    'Sin vincular: las cápsulas del ciclo quedan sueltas y aparecen en Tareas.',
   'loopStart.addSuggested': 'Añadir lo sugerido para el siguiente ciclo',
   'loopStart.previousRollForward': 'Añadir del ciclo anterior: {text}',
   'loopStart.looseCapsules': 'CÁPSULAS SUELTAS',

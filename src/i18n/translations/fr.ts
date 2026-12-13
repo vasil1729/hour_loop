@@ -206,10 +206,10 @@ export const fr: Record<TranslationKey, TranslationEntry> = {
   'taskForm.under': 'Sous {parent}',
   'taskForm.titlePlaceholder': 'Titre de la tâche',
   'taskForm.descriptionPlaceholder': 'Description (facultative)',
-  'taskPicker.title': 'Choisir une capsule de tâche',
-  'taskPicker.none': 'Aucune capsule de tâche (les capsules de boucle restent libres)',
+  'taskPicker.title': 'Lier cette boucle à une tâche',
+  'taskPicker.none': 'Ne pas lier cette boucle à une tâche',
   'taskPicker.closeA11y': 'Fermer le sélecteur de tâche',
-  'taskPicker.empty': 'Aucune capsule. Ajoutez d’abord une capsule à une tâche.',
+  'taskPicker.empty': 'Aucune tâche avec des capsules. Ajoutez d’abord une capsule sous une tâche dans l’onglet Tâches.',
 
   'loopItem.currentFocusA11y': '{text}, concentration actuelle',
   'loopItem.focusA11y': 'Se concentrer sur {text}',
@@ -233,13 +233,13 @@ export const fr: Record<TranslationKey, TranslationEntry> = {
   'loopStart.carryAllDone': 'Tout a été fait dans la boucle précédente.',
   'loopStart.carryHint':
     'Touchez un élément inachevé pour le reprendre dans cette boucle.',
-  'loopStart.taskCapsule': 'CAPSULE DE TÂCHE (FACULTATIVE)',
-  'loopStart.chooseTaskA11y': 'Choisir une capsule de tâche pour cette boucle',
-  'loopStart.noTaskCapsule': 'Aucune capsule de tâche (capsules de boucle libres)',
+  'loopStart.taskCapsule': 'LIER À UNE TÂCHE (FACULTATIF)',
+  'loopStart.chooseTaskA11y': 'Lier cette boucle à une tâche',
+  'loopStart.noTaskCapsule': 'Aucune tâche liée',
   'loopStart.taskCapsuleHint':
-    'Les capsules de boucle sont regroupées sous cette capsule de tâche.',
+    'Cette boucle sera liée à cette tâche.',
   'loopStart.noTaskCapsuleHint':
-    'Aucune capsule de tâche — les nouvelles capsules de boucle restent libres et apparaissent dans Tâches.',
+    'Non liée — les capsules de boucle restent libres et apparaissent dans Tâches.',
   'loopStart.addSuggested': 'Ajouter le report suggéré',
   'loopStart.previousRollForward': 'Ajouter le report précédent : {text}',
   'loopStart.looseCapsules': 'CAPSULES LIBRES',

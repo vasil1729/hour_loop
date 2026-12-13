@@ -203,10 +203,10 @@ export const en = {
   'taskForm.under': 'Under {parent}',
   'taskForm.titlePlaceholder': 'Task title',
   'taskForm.descriptionPlaceholder': 'Description (optional)',
-  'taskPicker.title': 'Choose a task capsule',
-  'taskPicker.none': 'No task capsule (loop capsules stay loose)',
+  'taskPicker.title': 'Link this loop to a task',
+  'taskPicker.none': 'Don\'t link this loop to a task',
   'taskPicker.closeA11y': 'Close task picker',
-  'taskPicker.empty': 'No capsules yet. Add a capsule to a task first.',
+  'taskPicker.empty': 'No tasks with capsules yet. Add a capsule under a task in the Tasks tab.',
 
   'loopItem.currentFocusA11y': '{text}, current focus',
   'loopItem.focusA11y': 'Focus on {text}',
@@ -230,13 +230,13 @@ export const en = {
   'loopStart.carryAllDone': 'Everything from the previous loop is done.',
   'loopStart.carryHint':
     'Tap an unfinished item to carry it into this loop.',
-  'loopStart.taskCapsule': 'TASK CAPSULE (OPTIONAL)',
-  'loopStart.chooseTaskA11y': 'Choose a task capsule for this loop',
-  'loopStart.noTaskCapsule': 'No task capsule (loose loop capsules)',
+  'loopStart.taskCapsule': 'LINK TO A TASK (OPTIONAL)',
+  'loopStart.chooseTaskA11y': 'Link this loop to a task',
+  'loopStart.noTaskCapsule': 'No task linked',
   'loopStart.taskCapsuleHint':
-    'Loop capsules are grouped under this task capsule.',
+    'This loop will be linked to this task.',
   'loopStart.noTaskCapsuleHint':
-    'No task capsule — new loop capsules stay loose and appear in Tasks.',
+    'Not linked — loop capsules stay loose and appear in Tasks.',
   'loopStart.addSuggested': 'Add suggested roll forward',
   'loopStart.previousRollForward': 'Add previous roll forward: {text}',
   'loopStart.looseCapsules': 'LOOSE CAPSULES',

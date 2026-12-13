@@ -191,10 +191,10 @@ export const tr: Record<TranslationKey, TranslationEntry> = {
   'taskForm.under': '{parent} altında',
   'taskForm.titlePlaceholder': 'Görev başlığı',
   'taskForm.descriptionPlaceholder': 'Açıklama (isteğe bağlı)',
-  'taskPicker.title': 'Bir görev kapsülü seç',
-  'taskPicker.none': 'Görev kapsülü yok (döngü kapsülleri serbest kalır)',
+  'taskPicker.title': 'Bu döngüyü bir göreve bağla',
+  'taskPicker.none': 'Bu döngüyü bir göreve bağlama',
   'taskPicker.closeA11y': 'Görev seçiciyi kapat',
-  'taskPicker.empty': 'Henüz kapsül yok. Önce bir göreve kapsül ekle.',
+  'taskPicker.empty': 'Henüz kapsülü olan görev yok. Önce Görevler sekmesinde bir göreve kapsül ekleyin.',
 
   'loopItem.currentFocusA11y': '{text}, geçerli odak',
   'loopItem.focusA11y': '{text} öğesine odaklan',
@@ -217,13 +217,13 @@ export const tr: Record<TranslationKey, TranslationEntry> = {
   'loopStart.carryAllDone': 'Önceki döngüdeki her şey tamamlandı.',
   'loopStart.carryHint':
     'Tamamlanmamış bir öğeyi bu döngüye taşımak için dokun.',
-  'loopStart.taskCapsule': 'GÖREV KAPSÜLÜ (İSTEĞE BAĞLI)',
-  'loopStart.chooseTaskA11y': 'Bu döngü için bir görev kapsülü seç',
-  'loopStart.noTaskCapsule': 'Görev kapsülü yok (serbest döngü kapsülleri)',
+  'loopStart.taskCapsule': 'BİR GÖREVE BAĞLA (İSTEĞE BAĞLI)',
+  'loopStart.chooseTaskA11y': 'Bu döngüyü bir göreve bağla',
+  'loopStart.noTaskCapsule': 'Görev bağlı değil',
   'loopStart.taskCapsuleHint':
-    'Döngü kapsülleri bu görev kapsülü altında gruplanır.',
+    'Bu döngü bu göreve bağlanacak.',
   'loopStart.noTaskCapsuleHint':
-    'Görev kapsülü yok — yeni döngü kapsülleri serbest kalır ve Görevler bölümünde görünür.',
+    'Bağlı değil — döngü kapsülleri serbest kalır ve Görevler\'de görünür.',
   'loopStart.addSuggested': 'Önerilen devri ekle',
   'loopStart.previousRollForward': 'Önceki devri ekle: {text}',
   'loopStart.looseCapsules': 'SERBEST KAPSÜLLER',
