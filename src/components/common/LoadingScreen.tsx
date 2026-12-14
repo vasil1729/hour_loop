@@ -5,16 +5,24 @@ import { useTranslation } from '../../i18n/I18nProvider';
 import { useTheme } from '../../theme/ThemeContext';
 import { spacing } from '../../theme/tokens';
 
-export function LoadingScreen({ message }: { message?: string }) {
+export function LoadingScreen({
+  message,
+  hideMessage = false,
+}: {
+  message?: string;
+  hideMessage?: boolean;
+}) {
   const { colors } = useTheme();
   const { t } = useTranslation();
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <ActivityIndicator color={colors.accent} size="large" />
-      <Text style={[styles.message, { color: colors.textSecondary }]}>
-        {message ?? t('common.loading')}
-      </Text>
+      {hideMessage ? null : (
+        <Text style={[styles.message, { color: colors.textSecondary }]}>
+          {message ?? t('common.loading')}
+        </Text>
+      )}
     </View>
   );
 }

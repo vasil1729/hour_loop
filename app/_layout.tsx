@@ -26,6 +26,7 @@ function AppBootstrap({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
   useTargetGuard(db);
   const loadSettings = useSettingsStore((state) => state.load);
+  const settingsLoaded = useSettingsStore((state) => state.loaded);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -54,7 +55,12 @@ function AppBootstrap({ children }: { children: React.ReactNode }) {
   }, [db]);
 
   if (!ready) {
-    return <LoadingScreen message={t('loopActive.recovering')} />;
+    return (
+      <LoadingScreen
+        hideMessage={!settingsLoaded}
+        message={t('loopActive.recovering')}
+      />
+    );
   }
 
   return <>{children}</>;
