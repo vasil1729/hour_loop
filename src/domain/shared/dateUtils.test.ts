@@ -79,6 +79,12 @@ describe('time zone handling', () => {
     expect(formatTimeOfDay(instant.toISOString(), 'America/New_York')).toMatch(
       /3:30/
     );
+    expect(formatTimeOfDay(instant.toISOString(), 'Asia/Kolkata')).toMatch(
+      /AM$/
+    );
+    expect(
+      formatTimeOfDay(instant.toISOString(), 'America/New_York')
+    ).toMatch(/PM$/);
     expect(formatTimeOfDay('not-a-date', 'Asia/Kolkata')).toBe('—');
   });
 });

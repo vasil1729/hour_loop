@@ -111,6 +111,9 @@ export function LoopTimeline({
             dayKey === previousDayKey
               ? time
               : `${formatShortDayLabel(dayKey)} · ${time}`;
+          // Keep the date and full AM/PM marker on one right-aligned line
+          // instead of allowing the narrow timestamp column to wrap.
+          const timestampLabel = timeLabel.replace(/ /g, '\u00A0');
           const dotColor =
             event.kind === 'PAUSED'
               ? colors.danger
@@ -187,9 +190,10 @@ export function LoopTimeline({
                     {t(EVENT_LABEL_KEYS[event.kind])}
                   </Text>
                   <Text
+                    numberOfLines={1}
                     style={[styles.eventTime, { color: colors.textSecondary }]}
                   >
-                    {timeLabel}
+                    {timestampLabel}
                   </Text>
                 </View>
                 {durationLabel ? (
@@ -280,7 +284,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   eventLabel: {
-    flexShrink: 1,
+    flex: 1,
     fontSize: 13,
     fontWeight: '600',
   },
@@ -288,6 +292,7 @@ const styles = StyleSheet.create({
     flexShrink: 0,
     fontSize: 12,
     fontVariant: ['tabular-nums'],
+    textAlign: 'right',
   },
   duration: {
     fontSize: 11,

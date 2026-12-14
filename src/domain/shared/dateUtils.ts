@@ -422,7 +422,16 @@ export function formatTimeOfDay(
   if (Number.isNaN(date.getTime())) {
     return '—';
   }
-  return getClockFormatter(timeZone).format(date);
+  const formatted = getClockFormatter(timeZone).format(date);
+  // Some ICU/Hermes builds shorten English day periods to a single letter.
+  // Keep the familiar AM/PM marker instead of showing "10:20 P".
+  if (
+    getActiveLanguage() === 'en' &&
+    /[ \u00A0\u202F][AP]$/.test(formatted)
+  ) {
+    return `${formatted}M`;
+  }
+  return formatted;
 }
 
 export function isSameDayKey(a: string, b: string): boolean {

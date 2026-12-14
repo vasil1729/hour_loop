@@ -22,6 +22,14 @@ jest.mock('../../theme/ThemeContext', () => {
   };
 });
 
+jest.mock('../../domain/shared/dateUtils', () => {
+  const actual = jest.requireActual('../../domain/shared/dateUtils');
+  return {
+    ...actual,
+    getDeviceTimeZone: () => 'UTC',
+  };
+});
+
 const events: LoopEvent[] = [
   { kind: 'STARTED', at: '2026-11-22T10:00:00.000Z' },
   { kind: 'PAUSED', at: '2026-11-22T10:10:00.000Z' },
@@ -45,5 +53,13 @@ describe('LoopTimeline', () => {
     await render(<LoopTimeline events={events} />);
 
     expect(screen.getByText('timeline.started')).toBeTruthy();
+  });
+
+  it('keeps the date and full AM/PM time together on the first event', async () => {
+    await render(<LoopTimeline events={events} />);
+
+    expect(
+      screen.getByText(/Nov\s22\s·\s10:00\sAM/)
+    ).toBeTruthy();
   });
 });
