@@ -43,8 +43,9 @@ export default function CompleteLoopScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { t } = useTranslation();
-  const params = useLocalSearchParams<{ loopId?: string }>();
+  const params = useLocalSearchParams<{ loopId?: string; edit?: string }>();
   const loopId = typeof params.loopId === 'string' ? params.loopId : undefined;
+  const editCompleted = params.edit === '1';
   const refreshLoop = useLoopStore((state) => state.refresh);
   const scrollRef = useRef<ScrollView>(null);
 
@@ -199,6 +200,26 @@ export default function CompleteLoopScreen() {
   const handleSave = async () => {
     if (!loop) return;
     if (loop.status === 'COMPLETED') {
+      if (editCompleted) {
+        setBusy(true);
+        try {
+          await cancelLoopNotification(db, loop.id).catch(() => undefined);
+          await loopService.updateJournal(db, loop.id, {
+            focus,
+            carryIn,
+            done,
+            rollForward,
+            rollForwardTaskId,
+            note,
+          });
+          await refreshLoop(db);
+        } catch (caught) {
+          Alert.alert(t('loopComplete.couldNotClose'), localizeError(caught));
+          return;
+        } finally {
+          setBusy(false);
+        }
+      }
       goToTimer(router);
       return;
     }
@@ -268,7 +289,7 @@ export default function CompleteLoopScreen() {
     );
   }
 
-  const readOnly = loop.status === 'COMPLETED';
+  const readOnly = loop.status === 'COMPLETED' && !editCompleted;
   const targetReached = elapsedSeconds >= loop.target_duration_seconds;
 
   return (
@@ -285,7 +306,7 @@ export default function CompleteLoopScreen() {
         </Text>
       </View>
 
-      {readOnly ? (
+      {loop.status === 'COMPLETED' ? (
         <View
           style={[
             styles.notice,
@@ -297,7 +318,7 @@ export default function CompleteLoopScreen() {
           </Text>
         </View>
       ) : null}
-      {!readOnly && targetReached ? (
+      {loop.status !== 'COMPLETED' && targetReached ? (
         <View
           style={[
             styles.notice,
@@ -320,7 +341,9 @@ export default function CompleteLoopScreen() {
       />
 
       <LoopTimeline
-        events={buildLoopTimeline(loop, intervals, { closing: !readOnly })}
+        events={buildLoopTimeline(loop, intervals, {
+          closing: loop.status !== 'COMPLETED' && !readOnly,
+        })}
       />
 
       <View style={styles.field}>
@@ -504,7 +527,7 @@ export default function CompleteLoopScreen() {
         }}
         loading={busy}
       />
-      {!readOnly && !targetReached ? (
+      {!readOnly && loop.status !== 'COMPLETED' && !targetReached ? (
         <Button
           label={t('loopComplete.keepLooping')}
           variant="ghost"

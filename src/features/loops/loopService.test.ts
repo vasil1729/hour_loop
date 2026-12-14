@@ -350,6 +350,61 @@ describe('loopService', () => {
     );
   });
 
+  it('edits the journal of a completed loop only', async () => {
+    const harness = createHarness();
+    const { db, service } = harness;
+    const loop = await service.startLoop(db, {
+      targetDurationSeconds: 3600,
+      items: [{ text: 'Focus' }],
+    });
+
+    await expect(
+      service.updateJournal(db, loop.id, { note: 'too early' })
+    ).rejects.toBeInstanceOf(InvalidStateTransitionError);
+
+    await service.completeLoop(db, loop.id, {});
+    await service.updateJournal(db, loop.id, {
+      done: 'Wrote the reflection',
+      note: 'Late note',
+    });
+
+    const updated = await service.getLoop(db, loop.id);
+    expect(updated.done).toBe('Wrote the reflection');
+    expect(updated.note).toBe('Late note');
+  });
+
+  it('updates the journal of a completed loop', async () => {
+    const harness = createHarness();
+    const { db, service } = harness;
+    const loop = await service.startLoop(db, {
+      targetDurationSeconds: 3600,
+      items: [{ text: 'Focus' }],
+    });
+    await service.completeLoop(db, loop.id, { done: 'Initial' });
+
+    await service.updateJournal(db, loop.id, {
+      done: '  Edited  ',
+      note: 'A note',
+    });
+
+    const updated = await service.getLoop(db, loop.id);
+    expect(updated.done).toBe('Edited');
+    expect(updated.note).toBe('A note');
+  });
+
+  it('rejects editing the journal of a loop that is still running', async () => {
+    const harness = createHarness();
+    const { db, service } = harness;
+    const loop = await service.startLoop(db, {
+      targetDurationSeconds: 3600,
+      items: [{ text: 'Focus' }],
+    });
+
+    await expect(
+      service.updateJournal(db, loop.id, { done: 'Too early' })
+    ).rejects.toBeInstanceOf(InvalidStateTransitionError);
+  });
+
   it('walks the full start → pause → resume → complete transition sequence', async () => {
     const harness = createHarness();
     const { db, service } = harness;

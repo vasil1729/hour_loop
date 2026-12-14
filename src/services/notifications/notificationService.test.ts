@@ -1,19 +1,24 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
+import type { Loop } from '../../domain/types';
 import {
   cancelLoopNotification,
   reconcileLoopNotifications,
+  syncLoopNotification,
 } from './notificationService';
 
 const mockGetAllSettings = jest.fn();
 const mockGetSetting = jest.fn();
 const mockDeleteSetting = jest.fn();
 const mockCancelScheduledNotificationAsync = jest.fn();
+const mockScheduleNotificationAsync = jest.fn();
 const mockCancelTargetFeedback = jest.fn();
 
 jest.mock('expo-notifications', () => ({
   cancelScheduledNotificationAsync: (...args: unknown[]) =>
     mockCancelScheduledNotificationAsync(...args),
+  scheduleNotificationAsync: (...args: unknown[]) =>
+    mockScheduleNotificationAsync(...args),
 }));
 
 jest.mock('../../database/repositories/settingsRepository', () => ({
@@ -48,6 +53,33 @@ describe('cancelLoopNotification', () => {
     await cancelLoopNotification(db, 'loop-2');
 
     expect(mockCancelTargetFeedback).toHaveBeenCalledWith();
+  });
+});
+
+describe('syncLoopNotification', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockCancelScheduledNotificationAsync.mockResolvedValue(undefined);
+    mockDeleteSetting.mockResolvedValue(undefined);
+    mockGetSetting.mockImplementation((_db: unknown, key: string) => {
+      if (key === 'notif_loop-1') return Promise.resolve('target-1');
+      if (key === 'notif_early_loop-1') return Promise.resolve('early-1');
+      return Promise.resolve(null);
+    });
+  });
+
+  it('cancels pending alerts instead of rescheduling when the loop is paused', async () => {
+    await syncLoopNotification(db, {
+      id: 'loop-1',
+      status: 'PAUSED',
+    } as unknown as Loop);
+
+    expect(mockCancelScheduledNotificationAsync).toHaveBeenCalledWith('target-1');
+    expect(mockCancelScheduledNotificationAsync).toHaveBeenCalledWith('early-1');
+    expect(mockDeleteSetting).toHaveBeenCalledWith(db, 'notif_loop-1');
+    expect(mockDeleteSetting).toHaveBeenCalledWith(db, 'notif_early_loop-1');
+    expect(mockScheduleNotificationAsync).not.toHaveBeenCalled();
+    expect(mockCancelTargetFeedback).toHaveBeenCalled();
   });
 });
 

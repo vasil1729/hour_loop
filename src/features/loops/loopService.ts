@@ -179,6 +179,11 @@ export type LoopService = {
     loopId: string,
     journal: CompleteLoopInput
   ) => Promise<Loop>;
+  updateJournal: (
+    db: SQLiteDatabase,
+    loopId: string,
+    journal: CompleteLoopInput
+  ) => Promise<void>;
   deleteLoop: (db: SQLiteDatabase, loopId: string) => Promise<void>;
   getActiveLoop: (db: SQLiteDatabase) => Promise<Loop | null>;
   getLoop: (db: SQLiteDatabase, loopId: string) => Promise<Loop>;
@@ -547,6 +552,29 @@ export function createLoopService(overrides: Partial<LoopServiceDeps> = {}): Loo
       });
 
       return requireLoop(db, loopId);
+    },
+
+    async updateJournal(db, loopId, journal) {
+      const loop = await requireLoop(db, loopId);
+      if (loop.status !== 'COMPLETED') {
+        throw new InvalidStateTransitionError(
+          'Only a completed loop journal can be edited.'
+        );
+      }
+      const patch: LoopJournalPatch = {};
+      if (journal.focus !== undefined) patch.focus = journal.focus?.trim() || null;
+      if (journal.carryIn !== undefined) {
+        patch.carry_in = journal.carryIn?.trim() || null;
+      }
+      if (journal.done !== undefined) patch.done = journal.done?.trim() || null;
+      if (journal.rollForward !== undefined) {
+        patch.roll_forward = journal.rollForward?.trim() || null;
+      }
+      if (journal.rollForwardTaskId !== undefined) {
+        patch.roll_forward_task_id = journal.rollForwardTaskId ?? null;
+      }
+      if (journal.note !== undefined) patch.note = journal.note?.trim() || null;
+      await deps.loops.updateLoopJournal(db, loopId, patch);
     },
 
     async deleteLoop(db, loopId) {

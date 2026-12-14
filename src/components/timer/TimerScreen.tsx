@@ -200,11 +200,13 @@ export function TimerScreen() {
     if (!activeLoop) return;
     setBusy(true);
     try {
-      if (activeLoop.status === 'ACTIVE') {
-        const paused = await loopService.pauseLoop(db, activeLoop.id);
-        await syncLoopNotification(db, paused).catch(() => undefined);
-      } else {
-        await syncLoopNotification(db, activeLoop).catch(() => undefined);
+      // Email/Push alerts must never outlive the loop, even if the process is
+      // killed right after this tap.
+      await cancelLoopNotification(db, activeLoop.id).catch(() => undefined);
+      if (activeLoop.status !== 'COMPLETED') {
+        // Stop ends the loop immediately. The closing screen only offers the
+        // optional journal afterwards instead of keeping the timer paused.
+        await loopService.completeLoop(db, activeLoop.id, {});
       }
       await refresh(db);
     } catch (error) {
@@ -215,7 +217,7 @@ export function TimerScreen() {
     }
     router.push({
       pathname: '/loop/complete',
-      params: { loopId: activeLoop.id },
+      params: { loopId: activeLoop.id, edit: '1' },
     });
   };
 
