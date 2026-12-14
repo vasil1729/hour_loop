@@ -36,7 +36,7 @@ export function TaskFormModal({
   onClose,
 }: TaskFormModalProps) {
   const { colors } = useTheme();
-  const { t } = useTranslation();
+  const { t, isRTL } = useTranslation();
   const [title, setTitle] = useState(initialTitle);
   const [description, setDescription] = useState(initialDescription);
 
@@ -58,7 +58,13 @@ export function TaskFormModal({
     >
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={[styles.backdrop, { backgroundColor: colors.overlay }]}
+        style={[
+          styles.backdrop,
+          {
+            backgroundColor: colors.overlay,
+            direction: isRTL ? 'rtl' : 'ltr',
+          },
+        ]}
       >
         <View style={[styles.card, { backgroundColor: colors.surface }]}>
           <Text style={[styles.heading, { color: colors.text }]}>{heading}</Text>

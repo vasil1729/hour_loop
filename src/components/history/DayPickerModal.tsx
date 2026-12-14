@@ -64,7 +64,15 @@ export function DayPickerModal({
       navigationBarTranslucent
       onRequestClose={onClose}
     >
-      <View style={[styles.backdrop, { backgroundColor: colors.overlay }]}>
+      <View
+        style={[
+          styles.backdrop,
+          {
+            backgroundColor: colors.overlay,
+            direction: isRTL ? 'rtl' : 'ltr',
+          },
+        ]}
+      >
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('dayPicker.closeA11y')}

@@ -28,7 +28,7 @@ export function ConfirmDialog({
   onCancel,
 }: ConfirmDialogProps) {
   const { colors } = useTheme();
-  const { t } = useTranslation();
+  const { t, isRTL } = useTranslation();
 
   return (
     <Modal
@@ -39,7 +39,15 @@ export function ConfirmDialog({
       navigationBarTranslucent
       onRequestClose={onCancel}
     >
-      <View style={[styles.backdrop, { backgroundColor: colors.overlay }]}>
+      <View
+        style={[
+          styles.backdrop,
+          {
+            backgroundColor: colors.overlay,
+            direction: isRTL ? 'rtl' : 'ltr',
+          },
+        ]}
+      >
         <View style={[styles.card, { backgroundColor: colors.surface }]}>
           <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
           <Text style={[styles.message, { color: colors.textSecondary }]}>{message}</Text>

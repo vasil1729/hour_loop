@@ -2,6 +2,7 @@ import React from 'react';
 import { ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useTranslation } from '../../i18n/I18nProvider';
 import { useTheme } from '../../theme/ThemeContext';
 import { spacing } from '../../theme/tokens';
 
@@ -21,11 +22,18 @@ export function Screen({
   scrollRef,
 }: ScreenProps) {
   const { colors } = useTheme();
+  const { isRTL } = useTranslation();
 
   return (
     <SafeAreaView
       edges={edges}
-      style={[styles.safe, { backgroundColor: colors.background }]}
+      style={[
+        styles.safe,
+        {
+          backgroundColor: colors.background,
+          direction: isRTL ? 'rtl' : 'ltr',
+        },
+      ]}
     >
       {scroll ? (
         <ScrollView

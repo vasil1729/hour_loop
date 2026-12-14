@@ -44,14 +44,16 @@ function applyDirection(language: Language): void {
   }
 
   I18nManager.allowRTL(true);
-  if (I18nManager.isRTL !== rtl) {
-    // Native layout direction is applied on the next app launch.
-    I18nManager.forceRTL(rtl);
-  }
+  // Always persist the direction for the selected language. I18nManager.isRTL
+  // is a startup constant and does not change after forceRTL, so comparing
+  // against it can leave the native flag stale. The layout itself is applied
+  // on the next app launch.
+  I18nManager.forceRTL(rtl);
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const preference = useSettingsStore((state) => state.languagePreference);
+  const settingsLoaded = useSettingsStore((state) => state.loaded);
   const deviceLanguage = useMemo(() => getDeviceLanguage(), []);
   const language = resolveLanguage(preference, deviceLanguage);
 
@@ -60,11 +62,14 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   setActiveLanguage(language);
 
   useEffect(() => {
+    // Wait for the stored language before touching the native direction.
+    // Applying the default language first would reset a persisted RTL flag.
+    if (!settingsLoaded) return;
     applyDirection(language);
     // Channel names/descriptions can be updated; Android keeps the user's
     // sound and importance choices.
     void setupNotifications().catch(() => undefined);
-  }, [language]);
+  }, [language, settingsLoaded]);
 
   const value = useMemo<I18nContextValue>(
     () => ({

@@ -35,7 +35,7 @@ export function TaskPicker({
   onClose,
 }: TaskPickerProps) {
   const { colors } = useTheme();
-  const { t } = useTranslation();
+  const { t, isRTL } = useTranslation();
   const expanded = useMemo(
     () => new Set(tasks.map((task) => task.id)),
     [tasks]
@@ -58,7 +58,15 @@ export function TaskPicker({
       navigationBarTranslucent
       onRequestClose={onClose}
     >
-      <View style={[styles.backdrop, { backgroundColor: colors.overlay }]}>
+      <View
+        style={[
+          styles.backdrop,
+          {
+            backgroundColor: colors.overlay,
+            direction: isRTL ? 'rtl' : 'ltr',
+          },
+        ]}
+      >
         <View style={[styles.sheet, { backgroundColor: colors.background }]}>
           <View style={styles.header}>
             <Text style={[styles.title, { color: colors.text }]}>

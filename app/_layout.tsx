@@ -158,6 +158,7 @@ function NotificationResponseHandler() {
 
 function RootNavigator() {
   const { colors, scheme } = useTheme();
+  const { isRTL } = useTranslation();
 
   useEffect(() => {
     void SystemUI.setBackgroundColorAsync(colors.background).catch(() => undefined);
@@ -171,7 +172,15 @@ function RootNavigator() {
           navigationBar: scheme === 'dark' ? 'light' : 'dark',
         }}
       />
-      <View style={[styles.root, { backgroundColor: colors.background }]}>
+      <View
+        style={[
+          styles.root,
+          {
+            backgroundColor: colors.background,
+            direction: isRTL ? 'rtl' : 'ltr',
+          },
+        ]}
+      >
         <Stack
           screenOptions={{
             headerShown: false,

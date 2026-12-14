@@ -40,7 +40,7 @@ export function ModelPickerModal({
   onClose,
 }: ModelPickerModalProps) {
   const { colors } = useTheme();
-  const { t } = useTranslation();
+  const { t, isRTL } = useTranslation();
 
   const sections = useMemo(() => {
     const groups = new Map<string, ModelPickerOption[]>();
@@ -61,7 +61,15 @@ export function ModelPickerModal({
       navigationBarTranslucent
       onRequestClose={onClose}
     >
-      <View style={[styles.backdrop, { backgroundColor: colors.overlay }]}>
+      <View
+        style={[
+          styles.backdrop,
+          {
+            backgroundColor: colors.overlay,
+            direction: isRTL ? 'rtl' : 'ltr',
+          },
+        ]}
+      >
         <Pressable
           style={StyleSheet.absoluteFill}
           onPress={onClose}

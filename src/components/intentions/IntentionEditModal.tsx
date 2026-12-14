@@ -45,7 +45,7 @@ export function IntentionEditModal({
   onClose,
 }: IntentionEditModalProps) {
   const { colors } = useTheme();
-  const { t } = useTranslation();
+  const { t, isRTL } = useTranslation();
   const [seconds, setSeconds] = useState(Math.max(0, initialSeconds));
   const [customMinutes, setCustomMinutes] = useState(
     initialSeconds > 0 ? String(secondsToMinutes(initialSeconds)) : ''
@@ -86,7 +86,15 @@ export function IntentionEditModal({
       navigationBarTranslucent
       onRequestClose={onClose}
     >
-      <View style={[styles.backdrop, { backgroundColor: colors.overlay }]}>
+      <View
+        style={[
+          styles.backdrop,
+          {
+            backgroundColor: colors.overlay,
+            direction: isRTL ? 'rtl' : 'ltr',
+          },
+        ]}
+      >
         <View style={[styles.card, { backgroundColor: colors.surface }]}>
           <View style={styles.header}>
             <Text style={[styles.title, { color: colors.text }]}>{title}</Text>

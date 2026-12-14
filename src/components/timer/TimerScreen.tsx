@@ -31,7 +31,10 @@ import {
 } from '../../domain/timer/timerEngine';
 import type { LoopItem } from '../../domain/types';
 import { getMaxSequenceForDate } from '../../database/repositories/loopsRepository';
-import { loopService } from '../../features/loops/loopService';
+import {
+  LastLoopCapsuleError,
+  loopService,
+} from '../../features/loops/loopService';
 import { buildLoopTimeline } from '../../features/loops/loopTimeline';
 import { shouldOpenCompletionJournal } from '../../features/loops/loopTarget';
 import { getDayHistory, type DayHistory } from '../../features/history/historyService';
@@ -51,7 +54,7 @@ export function TimerScreen() {
   const db = useSQLiteContext();
   const router = useRouter();
   const { colors } = useTheme();
-  const { t } = useTranslation();
+  const { t, isRTL } = useTranslation();
   const { activeLoop, elapsedSeconds, loading, refresh, intervals } =
     useActiveLoop();
   const { daily } = useIntentions();
@@ -68,6 +71,9 @@ export function TimerScreen() {
   const [deletingCapsuleId, setDeletingCapsuleId] = useState<string | null>(
     null
   );
+  const [lastCapsulePromptVisible, setLastCapsulePromptVisible] =
+    useState(false);
+  const addCapsuleInputRef = useRef<TextInput>(null);
   const [menuVisible, setMenuVisible] = useState(false);
   const [deleteVisible, setDeleteVisible] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -294,7 +300,14 @@ export function TimerScreen() {
       await refresh(db);
     } catch (error) {
       setItems(previous);
-      Alert.alert(t('loopActive.couldNotUpdateCapsule'), localizeError(error));
+      if (error instanceof LastLoopCapsuleError) {
+        setLastCapsulePromptVisible(true);
+      } else {
+        Alert.alert(
+          t('loopActive.couldNotUpdateCapsule'),
+          localizeError(error)
+        );
+      }
     } finally {
       setDeletingCapsuleId(null);
     }
@@ -431,6 +444,37 @@ export function TimerScreen() {
           </Text>
         ) : null}
 
+        {activeLoop && items.length > 0 && !currentItem ? (
+          <View
+            style={[
+              styles.allDoneCard,
+              {
+                backgroundColor: colors.surfaceAlt,
+                borderColor: colors.border,
+              },
+            ]}
+          >
+            <Text
+              style={[styles.allDoneLabel, { color: colors.textSecondary }]}
+            >
+              {t('loopActive.allDoneTitle')}
+            </Text>
+            <Text style={[styles.allDoneHint, { color: colors.textSecondary }]}>
+              {t('loopActive.allDoneBody')}
+            </Text>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t('task.addCapsule')}
+              onPress={() => addCapsuleInputRef.current?.focus()}
+              hitSlop={8}
+            >
+              <Text style={[styles.addCapsuleLink, { color: colors.accent }]}>
+                {t('task.addCapsule')}
+              </Text>
+            </Pressable>
+          </View>
+        ) : null}
+
         {activeLoop ? (
           <LoopControls
             status={activeLoop.status === 'PAUSED' ? 'PAUSED' : 'ACTIVE'}
@@ -497,6 +541,7 @@ export function TimerScreen() {
 
           <View style={styles.addRow}>
             <TextInput
+              ref={addCapsuleInputRef}
               value={newCapsuleText}
               onChangeText={setNewCapsuleText}
               placeholder={t('task.addCapsule')}
@@ -564,7 +609,11 @@ export function TimerScreen() {
           <View
             style={[
               styles.menuCard,
-              { backgroundColor: colors.surface, borderColor: colors.border },
+              {
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+                direction: isRTL ? 'rtl' : 'ltr',
+              },
             ]}
           >
             <Pressable
@@ -611,6 +660,18 @@ export function TimerScreen() {
           }}
         />
       ) : null}
+
+      <ConfirmDialog
+        visible={lastCapsulePromptVisible}
+        title={t('loopActive.lastCapsuleTitle')}
+        message={t('loopActive.lastCapsuleBody')}
+        confirmLabel={t('task.addCapsule')}
+        onConfirm={() => {
+          setLastCapsulePromptVisible(false);
+          setTimeout(() => addCapsuleInputRef.current?.focus(), 150);
+        }}
+        onCancel={() => setLastCapsulePromptVisible(false)}
+      />
     </Screen>
   );
 }
@@ -686,6 +747,28 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 13,
     fontWeight: '600',
+  },
+  allDoneCard: {
+    alignSelf: 'stretch',
+    alignItems: 'flex-start',
+    gap: spacing.xs,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: radius.md,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+  },
+  allDoneLabel: {
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.2,
+  },
+  allDoneHint: {
+    fontSize: 12,
+    lineHeight: 17,
+  },
+  addCapsuleLink: {
+    fontSize: 13,
+    fontWeight: '700',
   },
   startButton: {
     marginTop: spacing.xs,
